@@ -3,38 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kuis Induksi Elektromagnetik v2</title>
+<title>Kuis Induksi Elektromagnetik v4</title>
 <style>
 :root{--bg:#f3f8ff;--card:#fff;--ink:#1b2a41;--mute:#5a6b85;--line:#d5e1f2;--pri:#2f6fed;--pri-ink:#fff;--ok:#1a9a5b;--okbg:#e4f7ec;--mid:#b87500;--midbg:#fff3d6;--bad:#d63b4b;--badbg:#fde8ea;--acc:#7a4fe0;--fs:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1727;--card:#182338;--ink:#e8eefb;--mute:#9db0cf;--line:#2c3c5a;--pri:#6c9bff;--pri-ink:#0b1220;--ok:#4cd08a;--okbg:#12362a;--mid:#f0b63c;--midbg:#3a2f12;--bad:#ff7b88;--badbg:#3d1a20;--acc:#a98cff}}
-:root[data-theme="dark"]{--bg:#0f1727;--card:#182338;--ink:#e8eefb;--mute:#9db0cf;--line:#2c3c5a;--pri:#6c9bff;--pri-ink:#0b1220;--ok:#4cd08a;--okbg:#12362a;--mid:#f0b63c;--midbg:#3a2f12;--bad:#ff7b88;--badbg:#3d1a20;--acc:#a98cff}
-html[data-contrast="1"]{--bg:#000;--card:#000;--ink:#fff;--mute:#fff;--line:#fff;--pri:#ffe600;--pri-ink:#000;--ok:#00ff7f;--okbg:#000;--mid:#ffe600;--midbg:#000;--bad:#ff6b6b;--badbg:#000;--acc:#00e5ff}
-html[data-contrast="1"] .card,html[data-contrast="1"] .opt,html[data-contrast="1"] button,html[data-contrast="1"] input,html[data-contrast="1"] select{border-width:2px}
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+body{margin:0;background:radial-gradient(1000px 420px at 85% -120px,color-mix(in srgb,#7a4fe0 18%,transparent),transparent),radial-gradient(800px 380px at -10% -100px,color-mix(in srgb,#2f6fed 18%,transparent),transparent),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
 .wrap{max-width:900px;margin:0 auto;padding:12px 16px 60px}
-header.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0}
-.brand{font-weight:800;font-size:1.15rem;display:flex;gap:8px;align-items:center}
+header.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;position:sticky;top:0;z-index:20;margin:0 -16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.brand{font-weight:800;font-size:1.1rem;display:flex;gap:8px;align-items:center}
+.brand .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#2f6fed,#7a4fe0);display:grid;place-items:center;color:#fff;font-size:1.1rem}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
-button,.btn{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:42px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:42px}
 button:hover{border-color:var(--pri)}
-button:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:700}
-button.ghost{background:transparent}
+button.pri{background:linear-gradient(135deg,#2f6fed,#7a4fe0);color:#fff;border:0;font-weight:700}
 button.danger{color:var(--bad);border-color:var(--bad)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .small{min-height:34px;padding:4px 10px;font-size:.9rem}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 22px rgba(47,111,237,.08)}
+.hero{background:linear-gradient(135deg,#2f6fed,#7a4fe0);color:#fff;border:0;position:relative;overflow:hidden}
+.hero h1,.hero p{color:#fff}.hero .mute{color:rgba(255,255,255,.85)}
 h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.3rem;margin:.2em 0 .5em}h3{font-size:1.05rem;margin:.2em 0}
 .mute{color:var(--mute)}
 label{display:block;font-weight:600;margin:10px 0 4px}
 input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{resize:vertical;min-height:80px}
-.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.test{text-align:left;padding:16px;border-radius:16px;display:block;width:100%}
-.test .ic{font-size:2rem}
-.test.sel{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
 .tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute)}
 .bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri);transition:width .25s}
@@ -42,213 +37,130 @@ textarea{resize:vertical;min-height:80px}
 .opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800}
 .opt[aria-checked="true"]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card))}
 .opt[aria-checked="true"] .k{background:var(--pri);color:var(--pri-ink)}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .nav button{min-width:40px;padding:4px 8px;min-height:38px}
 .nav .cur{border-color:var(--pri);border-width:3px}.nav .done{background:color-mix(in srgb,var(--pri) 20%,var(--card))}
 .pill{padding:3px 11px;border-radius:99px;font-weight:700;font-size:.85rem;display:inline-block}
 .p-ok{background:var(--okbg);color:var(--ok);border:1.5px solid var(--ok)}.p-mid{background:var(--midbg);color:var(--mid);border:1.5px solid var(--mid)}.p-bad{background:var(--badbg);color:var(--bad);border:1.5px solid var(--bad)}
 .score{font-size:3rem;font-weight:800;line-height:1}
-.expl{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:5px solid var(--acc);padding:10px 14px;border-radius:10px;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{padding:8px 10px;border-bottom:1.5px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.tw{overflow-x:auto}
-.stat{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}.stat b{font-size:1.6rem;display:block}
-.hbar{display:flex;align-items:center;gap:8px;margin:6px 0}.hbar .t{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}.hbar .t i{display:block;height:100%;background:var(--bad)}
+.sheet{border:1.5px solid var(--line);border-radius:14px;overflow:auto;max-height:480px;background:var(--card)}
+.sheet th{position:sticky;top:0;background:color-mix(in srgb,var(--pri) 12%,var(--card));z-index:2;white-space:nowrap}
+.cell-ok{background:var(--okbg)!important;color:var(--ok);font-weight:700}.cell-mid{background:var(--midbg)!important;color:var(--mid);font-weight:700}.cell-bad{background:var(--badbg)!important;color:var(--bad);font-weight:700}
 .tl{border:2px solid;border-radius:14px;padding:12px;margin:10px 0}
 .tl.ok{border-color:var(--ok)}.tl.mid{border-color:var(--mid)}.tl.bad{border-color:var(--bad)}
-.speech{position:sticky;bottom:8px;z-index:5;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:14px;display:none;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 16px rgba(0,0,0,.15)}
-.speech.on{display:flex}
-.sr{position:absolute;left:-9999px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .modal>div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%}
-.timer{font-variant-numeric:tabular-nums;font-weight:700}
-.timer.low{color:var(--bad)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
 .err{color:var(--bad);font-weight:600}
-@media (max-width:560px){.score{font-size:2.4rem}.wrap{padding:8px 12px 60px}}
-:root{--g1:#2f6fed;--g2:#7a4fe0;--c-sum:#0f9d8a;--c-pre:#e08a00;--c-post:#7a4fe0;--sh:0 6px 22px rgba(47,111,237,.10)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 6px 22px rgba(0,0,0,.35)}}
-body{background:radial-gradient(1000px 420px at 85% -120px,color-mix(in srgb,var(--g2) 18%,transparent),transparent),radial-gradient(800px 380px at -10% -100px,color-mix(in srgb,var(--g1) 18%,transparent),transparent),var(--bg)}
-header.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
-.brand{font-size:1.1rem}.brand .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;color:#fff;font-size:1.1rem}
-.card{box-shadow:var(--sh);border-radius:20px}
-.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;position:relative;overflow:hidden}
-.hero h1,.hero p{color:#fff}.hero .mute{color:rgba(255,255,255,.85)}
-button.pri{background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff}
-.test{border-width:2px;position:relative;transition:transform .12s}.test:hover{transform:translateY(-2px)}
-.chip{display:inline-block;margin-top:8px;font-size:.78rem;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--ac,var(--pri)) 16%,var(--card))}
-.sheet{border:1.5px solid var(--line);border-radius:14px;overflow:auto;max-height:480px;background:var(--card)}
-.sheet table{border-collapse:separate;border-spacing:0;font-size:.9rem;min-width:100%}
-.sheet th{position:sticky;top:0;background:color-mix(in srgb,var(--pri) 12%,var(--card));z-index:2;white-space:nowrap}
-.sheet td{white-space:nowrap}
-.cell-ok{background:var(--okbg)!important;color:var(--ok);font-weight:700}.cell-mid{background:var(--midbg)!important;color:var(--mid);font-weight:700}.cell-bad{background:var(--badbg)!important;color:var(--bad);font-weight:700}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.segb{min-width:72px;border-radius:99px;padding:6px 14px}
+.segb{min-width:60px;border-radius:99px;padding:4px 10px}
 .segb[aria-checked="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:700}
-.fs{border:0;padding:0;margin:0 0 14px}.fs legend{font-weight:600;margin-bottom:6px;padding:0}
 .fs2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
-.peer{border:2px dashed var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:10px 0 2px}
 .tab{white-space:nowrap;border-radius:99px;padding:6px 14px;flex:none;min-height:40px}
 .tab[aria-selected="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:700}
-.klg{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-.klg .b{padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1.5px solid var(--line);font-weight:600}
+.test{text-align:left;padding:16px;border-radius:16px;display:block;width:100%;border-width:2px;position:relative;transition:transform .12s}
+.test:hover{transform:translateY(-2px)}
+.test .ic{font-size:2rem}
+.test .chip{display:inline-block;margin-top:8px;font-size:.78rem;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--pri) 16%,var(--card))}
+
+/* === KARTU KELOMPOK === */
+.klg-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+.klg-card{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--card);position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(47,111,237,.08)}
+.klg-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#2f6fed,#7a4fe0)}
+.klg-card h3{margin:0 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.klg-card.mine{box-shadow:0 0 0 4px color-mix(in srgb,#2f6fed 30%,transparent)}
+.klg-card.mine::after{content:"★ KELOMPOKMU";position:absolute;right:10px;top:10px;font-size:.7rem;font-weight:800;color:#fff;background:#2f6fed;padding:3px 9px;border-radius:99px}
+.klg-member{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin:5px 0;background:color-mix(in srgb,var(--pri) 6%,var(--card))}
+.klg-member .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f6fed,#7a4fe0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.klg-member .nm{flex:1;font-weight:600}
+.klg-member .sk{font-size:.8rem;padding:2px 8px;border-radius:99px;font-weight:700}
+.klg-member .sk.hi{background:var(--okbg);color:var(--ok)}
+.klg-member .sk.md{background:var(--midbg);color:var(--mid)}
+.klg-member .sk.lo{background:var(--badbg);color:var(--bad)}
+.klg-member.me{outline:2px solid var(--pri)}
+.empty-klg{padding:24px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 </head>
 <body>
-<a href="#app" class="sr">Lewati ke konten</a>
 <div class="wrap">
-<header class="top" role="banner">
- <div class="brand"><span class="logo" aria-hidden="true">⚡</span> <span>Kuis Induksi Elektromagnetik</span></div>
- <div class="tools" role="toolbar" aria-label="Aksesibilitas">
-  <button class="small" id="btnContrast" aria-pressed="false">◐ Kontras</button>
-  <button class="small" id="fsS">A−</button>
-  <button class="small" id="fsN">A</button>
-  <button class="small" id="fsL">A+</button>
+<header class="top">
+ <div class="brand"><span class="logo">⚡</span> <span>Kuis Induksi Elektromagnetik</span></div>
+ <div class="tools">
   <button class="small" id="btnRole">👩‍🏫 Guru</button>
  </div>
 </header>
-<main id="app" tabindex="-1" aria-live="polite"></main>
-<div class="speech" id="speech" role="group" aria-label="Kontrol suara">
- <span aria-hidden="true">🔊</span>
- <button class="small" id="spPlay">▶ Putar</button>
- <button class="small" id="spPause">⏸ Jeda</button>
- <button class="small" id="spStop">⏹ Stop</button>
- <label for="spRate" style="margin:0;font-weight:500">Kecepatan</label>
- <select id="spRate" style="width:auto;min-height:36px"><option value="0.7">Lambat</option><option value="0.9" selected>Normal</option><option value="1.15">Cepat</option></select>
-</div>
+<main id="app" tabindex="-1"></main>
 </div>
 <script>
-/* ===================== SOAL ===================== */
+// ================= DATA SOAL =================
 const TESTS={
-"pre":{nama:"Pretest",ic:"📝",tipe:"pre",desk:"Sebelum pembelajaran",menit:15,Q:[
-{q:"Besaran fisika yang menyatakan jumlah garis medan magnet yang menembus suatu bidang disebut...",o:["Kuat medan magnet","Fluks magnetik","Gaya Lorentz","Induksi magnetik"],a:1,c:"C1",i:"Fluks Magnetik",k:"2.1",e:"Fluks magnetik = jumlah garis medan magnet menembus bidang."},
-{q:"Satuan SI fluks magnetik adalah...",o:["Tesla (T)","Weber (Wb)","Henry (H)","Volt (V)"],a:1,c:"C1",i:"Fluks Magnetik",k:"2.1",e:"Fluks magnetik bersatuan Weber (Wb)."},
-{q:"Faktor yang memengaruhi fluks magnetik adalah...",o:["Massa dan suhu","Kuat medan, luas bidang, sudut","Panjang kawat dan arus","Hambatan dan elektron"],a:1,c:"C2",i:"Fluks Magnetik",k:"2.1",e:"Φ = B·A·cos θ."},
-{q:"Bidang 2 m² tegak lurus medan 0,5 T. Fluks = ...",o:["0,25 Wb","0,5 Wb","1 Wb","2 Wb"],a:2,c:"C3",i:"Fluks Magnetik",k:"2.1",e:"Φ = 0,5×2 = 1 Wb."},
-{q:"GGL induksi timbul karena...",o:["Medan diam","Perubahan fluks","Perubahan suhu","Lilitan sedikit"],a:1,c:"C2",i:"Hukum Faraday",k:"2.2",e:"Kunci Faraday: perubahan fluks."},
-{q:"GGL induksi dipengaruhi oleh...",o:["Hambatan","Laju perubahan fluks & lilitan","Massa magnet","Suhu"],a:1,c:"C2",i:"Hukum Faraday",k:"2.2",e:"ε sebanding N dan laju fluks."},
-{q:"Kumparan 100 lilitan, fluks 0,02→0,06 Wb dalam 0,1 s. GGL = ...",o:["40 V","80 V","120 V","160 V"],a:0,c:"C3",i:"Hukum Faraday",k:"2.4",e:"ε=NΔΦ/Δt=100×0,4=40 V."},
-{q:"Agar GGL makin besar...",o:["Gerak magnet lebih cepat","Diamkan magnet","Kurangi lilitan","Magnet lemah"],a:0,c:"C3",i:"Hukum Faraday",k:"2.2",e:"Laju fluks makin besar → GGL makin besar."},
-{q:"Cara memperbesar GGL...",o:["Perbanyak lilitan & percepat fluks","Kurangi lilitan","Perkecil luas","Medan lemah"],a:0,c:"C4",i:"Hukum Faraday",k:"2.4",e:"N↑ dan dΦ/dt↑ memperbesar ε."},
-{q:"Arah arus induksi menentang perubahan fluks → Hukum...",o:["Ohm","Faraday","Lenz","Kirchhoff"],a:2,c:"C1",i:"Hukum Lenz",k:"2.3",e:"Hukum Lenz."},
-{q:"Kutub U magnet didekatkan ke kumparan → ujung kumparan jadi kutub...",o:["Utara (menolak)","Selatan (menolak)","Utara (menarik)","Selatan (menarik)"],a:0,c:"C3",i:"Hukum Lenz",k:"2.3",e:"Fluks bertambah → kumparan buat kutub U."},
-{q:"Rem regeneratif menerapkan...",o:["Listrik→gerak","Hukum Lenz","Magnet permanen","Kimia→panas"],a:1,c:"C3",i:"Aplikasi",k:"2.4",e:"Gaya lawan Lenz menghasilkan listrik."},
-{q:"Generator PLTA bekerja karena...",o:["Perubahan fluks → GGL","Listrik→kimia","Gesek turbin","Suhu→magnet"],a:0,c:"C2",i:"Aplikasi",k:"2.4",e:"Hukum Faraday."},
-{q:"Arah magnet dibalik → arus induksi...",o:["Tetap","Berbalik","Nol","Tak hingga"],a:1,c:"C3",i:"Hukum Lenz",k:"2.3",e:"Arah arus berbalik."},
-{q:"Hukum Lenz & kekekalan energi: ...",o:["Energi dari ketiadaan","Usaha mekanik → listrik","Magnet kehilangan massa","Arus tanpa energi"],a:1,c:"C4",i:"Hukum Lenz",k:"2.3",e:"Usaha lawan gaya magnet → listrik."}]},
-"post":{nama:"Posttest",ic:"🏆",tipe:"post",desk:"Setelah pembelajaran",menit:15,Q:[
-{q:"Jumlah garis medan magnet yang menembus bidang disebut...",o:["Induksi magnetik","Fluks magnetik","Gaya Lorentz","Kuat medan"],a:1,c:"C1",i:"Fluks Magnetik",k:"2.1",e:"Fluks magnetik."},
-{q:"Satuan fluks magnetik SI...",o:["Weber (Wb)","Tesla (T)","Henry (H)","Volt (V)"],a:0,c:"C1",i:"Fluks Magnetik",k:"2.1",e:"Weber."},
-{q:"Fluks dipengaruhi oleh...",o:["B, A, dan sudut","Massa, suhu, hambatan","Baterai, kawat","Hambatan, elektron"],a:0,c:"C2",i:"Fluks Magnetik",k:"2.1",e:"Φ = B·A·cos θ."},
-{q:"Bidang 2 m² tegak lurus B=0,5 T. Φ=...",o:["0,25 Wb","1 Wb","0,5 Wb","2 Wb"],a:1,c:"C3",i:"Fluks Magnetik",k:"2.1",e:"Φ=1 Wb."},
-{q:"Kunci GGL induksi (Faraday): ...",o:["Medan konstan","Perubahan fluks","Suhu","Lilitan banyak"],a:1,c:"C2",i:"Hukum Faraday",k:"2.2",e:"Perubahan fluks."},
-{q:"GGL sebanding dengan...",o:["Laju fluks & lilitan","Hambatan","Massa magnet","Suhu"],a:0,c:"C2",i:"Hukum Faraday",k:"2.2",e:"ε∝N·dΦ/dt."},
-{q:"Kumparan 200 lilitan, ΔΦ=0,04 Wb dalam 0,2 s. GGL=...",o:["20 V","30 V","40 V","50 V"],a:2,c:"C3",i:"Hukum Faraday",k:"2.4",e:"ε=200×0,2=40 V."},
-{q:"Magnet keluar-masuk → GGL makin besar jika...",o:["Lebih cepat","Lebih lambat","Didiamkan","Magnet lemah"],a:0,c:"C3",i:"Hukum Faraday",k:"2.2",e:"Lebih cepat → fluks berubah cepat."},
-{q:"Cara memperbesar GGL...",o:["Perbanyak lilitan & percepat fluks","Kurangi luas","Perlambat magnet","Medan lemah"],a:0,c:"C4",i:"Hukum Faraday",k:"2.4",e:"N↑ & dΦ/dt↑."},
-{q:"Arus induksi menentang perubahan fluks → Hukum...",o:["Newton","Ohm","Faraday","Lenz"],a:3,c:"C1",i:"Hukum Lenz",k:"2.3",e:"Hukum Lenz."},
-{q:"Kutub S magnet didekatkan → ujung kumparan jadi kutub...",o:["Selatan (menolak)","Utara (menolak)","Selatan (menarik)","Utara (menarik)"],a:0,c:"C3",i:"Hukum Lenz",k:"2.3",e:"Fluks bertambah → kumparan buat kutub S."},
-{q:"Rem regeneratif EV menerapkan...",o:["Listrik→gerak","Hukum Lenz","Magnet permanen","Kimia→panas"],a:1,c:"C3",i:"Aplikasi",k:"2.4",e:"Gaya lawan Lenz."},
-{q:"Generator PLTA bekerja karena...",o:["Perubahan fluks → GGL","Listrik→kimia","Gesek turbin","Suhu"],a:0,c:"C2",i:"Aplikasi",k:"2.4",e:"Hukum Faraday."},
-{q:"Magnet didekatkan → jarum kanan; dijauhkan → jarum kiri. Artinya...",o:["Arus tetap","Arah arus berbalik saat arah perubahan fluks berbalik","Magnet hanya hasilkan arus saat didekatkan","Tanpa perubahan fluks tetap ada arus"],a:1,c:"C3",i:"Hukum Lenz",k:"2.3",e:"Arah arus berbalik."},
-{q:"Mengapa arah arus menentang perubahan fluks?",o:["Menjaga kekekalan energi","Agar kumparan tidak terbakar","Arus dari + ke −","Melawan gravitasi"],a:0,c:"C4",i:"Hukum Lenz",k:"2.3",e:"Usaha mekanik → listrik."}]}};
+pre:{nama:"Pretest",ic:"📝",tipe:"pre",menit:15,Q:[
+{q:"Fluks magnetik adalah...",o:["Kuat medan","Jumlah garis medan menembus bidang","Gaya Lorentz","Induksi"],a:1,c:"C1",i:"Fluks",k:"2.1",e:"Fluks = jumlah garis medan menembus bidang."},
+{q:"Satuan fluks magnetik...",o:["Tesla","Weber","Henry","Volt"],a:1,c:"C1",i:"Fluks",k:"2.1",e:"Weber (Wb)."},
+{q:"Faktor fluks...",o:["Massa & suhu","B, A, sudut","Panjang & arus","Hambatan"],a:1,c:"C2",i:"Fluks",k:"2.1",e:"Φ=B·A·cos θ."},
+{q:"Bidang 2m² ⊥ B=0,5T. Φ=...",o:["0,25","0,5","1","2"],a:2,c:"C3",i:"Fluks",k:"2.1",e:"Φ=1 Wb."},
+{q:"GGL induksi timbul karena...",o:["Medan diam","Perubahan fluks","Suhu","Lilitan sedikit"],a:1,c:"C2",i:"Faraday",k:"2.2",e:"Perubahan fluks."},
+{q:"GGL dipengaruhi...",o:["Hambatan","Laju fluks & lilitan","Massa","Suhu"],a:1,c:"C2",i:"Faraday",k:"2.2",e:"ε∝N·dΦ/dt."},
+{q:"100 lilitan, ΔΦ=0,04 Wb, 0,1s. ε=...",o:["40","80","120","160"],a:0,c:"C3",i:"Faraday",k:"2.4",e:"ε=100×0,4=40 V."},
+{q:"GGL makin besar jika...",o:["Gerak cepat","Diam","Lilitan sedikit","Medan lemah"],a:0,c:"C3",i:"Faraday",k:"2.2",e:"Fluks berubah cepat."},
+{q:"Perbesar GGL...",o:["Lilitan↑ & fluks↑","Lilitan↓","Luas↓","Medan↓"],a:0,c:"C4",i:"Faraday",k:"2.4",e:"N↑ dΦ/dt↑."},
+{q:"Arus menentang perubahan fluks → Hukum...",o:["Ohm","Faraday","Lenz","Kirchhoff"],a:2,c:"C1",i:"Lenz",k:"2.3",e:"Lenz."},
+{q:"Kutub U didekatkan → ujung kumparan...",o:["U (menolak)","S (menolak)","U (menarik)","S (menarik)"],a:0,c:"C3",i:"Lenz",k:"2.3",e:"Fluks↑ → kutub U."},
+{q:"Rem regeneratif → ...",o:["Listrik→gerak","Hukum Lenz","Magnet tetap","Kimia→panas"],a:1,c:"C3",i:"Aplikasi",k:"2.4",e:"Gaya lawan Lenz."},
+{q:"Generator PLTA karena...",o:["Fluks→GGL","Listrik→kimia","Gesek","Suhu"],a:0,c:"C2",i:"Aplikasi",k:"2.4",e:"Faraday."},
+{q:"Magnet dibalik → arus...",o:["Tetap","Berbalik","Nol","∞"],a:1,c:"C3",i:"Lenz",k:"2.3",e:"Berbalik."},
+{q:"Lenz & kekekalan energi...",o:["Energi dari nol","Usaha→listrik","Massa hilang","Tanpa energi"],a:1,c:"C4",i:"Lenz",k:"2.3",e:"Usaha → listrik."}]},
+post:{nama:"Posttest",ic:"🏆",tipe:"post",menit:15,Q:[
+{q:"Fluks magnetik...",o:["Induksi","Fluks","Lorentz","Kuat medan"],a:1,c:"C1",i:"Fluks",k:"2.1",e:"Fluks."},
+{q:"Satuan fluks...",o:["Weber","Tesla","Henry","Volt"],a:0,c:"C1",i:"Fluks",k:"2.1",e:"Weber."},
+{q:"Fluks dipengaruhi...",o:["B, A, θ","Massa, suhu","Baterai, kawat","Hambatan"],a:0,c:"C2",i:"Fluks",k:"2.1",e:"Φ=B·A·cos θ."},
+{q:"2m² ⊥ 0,5T. Φ=...",o:["0,25","1","0,5","2"],a:1,c:"C3",i:"Fluks",k:"2.1",e:"1 Wb."},
+{q:"Kunci GGL induksi...",o:["Medan diam","Perubahan fluks","Suhu","Lilitan"],a:1,c:"C2",i:"Faraday",k:"2.2",e:"Fluks."},
+{q:"GGL sebanding...",o:["Laju fluks & lilitan","Hambatan","Massa","Suhu"],a:0,c:"C2",i:"Faraday",k:"2.2",e:"N·dΦ/dt."},
+{q:"200 lilitan, ΔΦ=0,04 Wb, 0,2s. ε=...",o:["20","30","40","50"],a:2,c:"C3",i:"Faraday",k:"2.4",e:"ε=40 V."},
+{q:"GGL besar jika magnet...",o:["Cepat","Lambat","Diam","Lemah"],a:0,c:"C3",i:"Faraday",k:"2.2",e:"Fluks cepat."},
+{q:"Perbesar GGL...",o:["Lilitan↑ & fluks↑","Luas↓","Lambat","Lemah"],a:0,c:"C4",i:"Faraday",k:"2.4",e:"N↑."},
+{q:"Arus menentang fluks → Hukum...",o:["Newton","Ohm","Faraday","Lenz"],a:3,c:"C1",i:"Lenz",k:"2.3",e:"Lenz."},
+{q:"Kutub S didekatkan → ujung kumparan...",o:["S (menolak)","U (menolak)","S (menarik)","U (menarik)"],a:0,c:"C3",i:"Lenz",k:"2.3",e:"Fluks↑."},
+{q:"Rem regeneratif...",o:["Listrik→gerak","Lenz","Magnet tetap","Kimia→panas"],a:1,c:"C3",i:"Aplikasi",k:"2.4",e:"Lenz."},
+{q:"Generator PLTA...",o:["Fluks→GGL","Listrik→kimia","Gesek","Suhu"],a:0,c:"C2",i:"Aplikasi",k:"2.4",e:"Faraday."},
+{q:"Magnet didekatkan kanan, dijauhkan kiri → ...",o:["Arus tetap","Arus berbalik","Nol","∞"],a:1,c:"C3",i:"Lenz",k:"2.3",e:"Berbalik."},
+{q:"Mengapa arus menentang fluks?",o:["Kekekalan energi","Kumparan tak terbakar","+ ke -","Gravitasi"],a:0,c:"C4",i:"Lenz",k:"2.3",e:"Energi kekal."}]}};
 
-/* ===================== REFLEKSI 2 PERTEMUAN ===================== */
 const REFLEKSI={
- 1:["Apa hal baru yang kamu pelajari tentang fluks magnetik dan Hukum Faraday hari ini?",
-    "Bagian mana yang masih membuatmu bingung?",
-    "Bagaimana kamu bekerja sama dalam kelompok hari ini?",
-    "Apa yang akan kamu lakukan untuk memperbaiki pemahamanmu sebelum pertemuan berikutnya?"],
- 2:["Apa perbedaan Hukum Faraday dan Hukum Lenz menurut pemahamanmu?",
-    "Sebutkan satu contoh aplikasi induksi elektromagnetik yang kamu temukan hari ini.",
-    "Kesulitan apa yang kamu hadapi saat mengerjakan soal GGL induksi?",
-    "Langkah apa yang akan kamu ambil sebelum mengerjakan Posttest?"]
+1:["Apa hal baru yang kamu pelajari tentang fluks magnetik dan Hukum Faraday hari ini?","Bagian mana yang masih membingungkan?","Bagaimana kamu bekerja sama dalam kelompok?","Apa yang akan kamu lakukan sebelum pertemuan berikutnya?"],
+2:["Apa perbedaan Hukum Faraday dan Hukum Lenz?","Sebutkan satu aplikasi induksi elektromagnetik.","Kesulitan saat mengerjakan soal GGL?","Langkah sebelum Posttest?"]
 };
 
-/* ===================== UTIL ===================== */
+// ================= UTIL =================
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const $o=s=>$(s)||{};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY="kuisIEM_v2",PREF="kuisIEM_pref";
+const KEY="kuisIEM_v4";
 let mem={results:[],nilai:[],obs:[],kelompok:[],pin:"123456"};
 function dbLoad(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);return{results:(d.results||[]).filter(x=>TESTS[x.jenisTes]),nilai:d.nilai||[],obs:d.obs||[],kelompok:d.kelompok||[],pin:d.pin||"123456"}}}catch(e){}return mem}
 function dbSave(d){mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 const kat=s=>s>=80?"Siap":s>=60?"Cukup":"Perlu Bimbingan";
 const katCls=k=>k==="Siap"?"p-ok":k==="Cukup"?"p-mid":"p-bad";
 const katIc=k=>k==="Siap"?"🟢":k==="Cukup"?"🟡":"🔴";
-const fmtDate=t=>new Date(t).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const LET=["A","B","C","D"];
 const nk=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const pkey=r=>nk(r.nama)+"|"+nk(r.kelas);
-const REK={"Fluks Magnetik":"Ulangi Φ = B·A·cos θ.","Hukum Faraday":"Latih ε = −N ΔΦ/Δt.","Hukum Lenz":"Latih arah arus induksi.","Aplikasi":"Pelajari generator & rem magnetik."};
-const IKTP={"2.1":{t:"Menjelaskan konsep fluks magnetik dan perubahan fluks pada kumparan.",f:"Ulangi Φ = B·A·cos θ."},"2.2":{t:"Membuktikan Hukum Faraday & hubungan laju fluks dan lilitan terhadap GGL.",f:"Ulangi ε = −N ΔΦ/Δt."},"2.3":{t:"Menjelaskan Hukum Lenz & menentukan arah arus induksi.",f:"Latih arah arus induksi."},"2.4":{t:"Menganalisis pengaruh lilitan, luas, dan laju perubahan medan terhadap GGL.",f:"Latih soal hitungan dan kontekstual."}};
-const IKTP_MIN=0.6;
-const SELF_Q=["Saya dapat menjelaskan konsep fluks magnetik dan Hukum Faraday.","Saya dapat menerapkan Hukum Faraday untuk menghitung GGL induksi.","Saya dapat menjelaskan Hukum Lenz dan menentukan arah arus induksi.","Saya berkontribusi aktif dalam kelompok.","Saya mengerjakan bagian saya tepat waktu."];
-const SELF_LBL=["Belum","Sebagian","Ya"];
-const PEER_K=["Kontribusi ide","Tanggung jawab tugas","Kerja sama","Komunikasi"];
-const OBS_A=[["Pemahaman Konsep","Menjelaskan fluks & Hukum Faraday."],["Penalaran","Menghubungkan variabel dengan GGL."],["Kolaborasi","Membagi peran & mendengarkan."],["Komunikasi","Menyampaikan pendapat runtut & santun."],["Keaktifan","Terlibat simulasi & diskusi."]];
-const KES_T=30;
-function latest(rs,tk){return rs.filter(r=>r.jenisTes===tk).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0]}
-function ngain(pre,post){return pre>=100?null:Math.round((post-pre)/(100-pre)*100)/100}
-const ngLabel=g=>g===null?"–":g>=.7?"Tinggi":g>=.3?"Sedang":"Rendah";
-function iktpStats(tk,ans){const o={};TESTS[tk].Q.forEach((q,i)=>{if(!q.k)return;o[q.k]=o[q.k]||{b:0,n:0};o[q.k].n++;if(ans[i]===q.a)o[q.k].b++});Object.values(o).forEach(v=>{v.pct=Math.round(v.b/v.n*100);v.ok=v.b/v.n>=IKTP_MIN});return o}
-function iktpStatsP(p){return p.post?iktpStats(p.post.jenisTes,p.post.jawaban):{}}
-function indStats(tk,ans){const o={};TESTS[tk].Q.forEach((q,i)=>{o[q.i]=o[q.i]||{b:0,n:0};o[q.i].n++;if(ans[i]===q.a)o[q.i].b++});return o}
-function weak(tk,ans){const st=indStats(tk,ans);return Object.entries(st).filter(([k,v])=>v.b/v.n<.6).map(([k])=>k)}
-const m5=a=>a.reduce((x,y)=>x+y,0)/a.length,r2=v=>Math.round(v*100)/100;
-const kesLabel=diff=>({diff,t:diff>KES_T?"Terlalu yakin":diff<-KES_T?"Kurang percaya diri":"Sesuai"});
-const kesCls=t=>t==="Sesuai"?"p-ok":t==="Terlalu yakin"?"p-bad":"p-mid";
-const cellCls=s=>s>=80?"cell-ok":s>=60?"cell-mid":"cell-bad";
-const sjCls=v=>v>=3.2?"cell-ok":v>=2.4?"cell-mid":"cell-bad";
 const mmss=s=>String(Math.floor(Math.max(s,0)/60)).padStart(2,"0")+":"+String(Math.max(s,0)%60).padStart(2,"0");
+const OBS_A=[["Pemahaman Konsep","Menjelaskan fluks & Faraday."],["Penalaran","Menghubungkan variabel dengan GGL."],["Kolaborasi","Membagi peran & mendengarkan."],["Komunikasi","Menyampaikan pendapat."],["Keaktifan","Terlibat simulasi."]];
+function latest(rs,tk){return rs.filter(r=>r.jenisTes===tk).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0]}
 
-/* ===================== PREFS & SPEECH ===================== */
-let pref={fs:16,hc:0,rate:.9};
-try{Object.assign(pref,JSON.parse(localStorage.getItem(PREF)||"{}"))}catch(e){}
-function applyPref(){document.documentElement.style.setProperty("--fs",pref.fs+"px");document.documentElement.dataset.contrast=pref.hc?"1":"0";$("#btnContrast").setAttribute("aria-pressed",pref.hc?"true":"false");$("#spRate").value=String(pref.rate);try{localStorage.setItem(PREF,JSON.stringify(pref))}catch(e){}}
-$("#fsS").onclick=()=>{pref.fs=14;applyPref()};$("#fsN").onclick=()=>{pref.fs=16;applyPref()};$("#fsL").onclick=()=>{pref.fs=20;applyPref()};
-$("#btnContrast").onclick=()=>{pref.hc=pref.hc?0:1;applyPref()};
-const TTS="speechSynthesis"in window;
-let lastText="";
-function stopSpeak(){try{TTS&&speechSynthesis.cancel()}catch(e){}}
-function speak(text){if(!TTS){toast("Browser tidak mendukung suara.");return}lastText=text;$("#speech").classList.add("on");try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=pref.rate;const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Gagal memutar suara.")}}
-$("#spPlay").onclick=()=>{if(speechSynthesis.paused)speechSynthesis.resume();else if(lastText)speak(lastText)};
-$("#spPause").onclick=()=>speechSynthesis.pause();
-$("#spStop").onclick=()=>{stopSpeak();$("#speech").classList.remove("on")};
-$("#spRate").onchange=e=>{pref.rate=+e.target.value;applyPref();if(lastText&&speechSynthesis.speaking)speak(lastText)};
-function toast(m){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:99;max-width:90vw";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
-
-/* ===================== MODAL ===================== */
-function modal(html,onMount){const m=document.createElement("div");m.className="modal";m.innerHTML='<div role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(m);const close=()=>m.remove();m.addEventListener("keydown",e=>{if(e.key==="Escape")close()});onMount&&onMount(m,close);const f=$("button,input,textarea",m);f&&f.focus();return close}
-function confirmBox(msg,yes,cb,danger){modal(`<p>${msg}</p><div class="row"><button class="pri ${danger?"danger":""}" data-y>${yes}</button><button data-n>Batal</button></div>`,(m,c)=>{$("[data-y]",m).onclick=()=>{c();cb()};$("[data-n]",m).onclick=c})}
-
-/* ===================== STATE ===================== */
-let S={view:"home",materi:null,mode:"tes",nama:"",kelas:"",tes:"pre",timer:true,run:null,rec:null,tf:{kelas:"",tes:"",pin:false,tab:"ringkasan",bt:"post"},ref:null};
-const app=$("#app");
-function go(v){S.view=v;stopSpeak();$("#speech").classList.remove("on");clearInterval(S.tick);render();window.scrollTo(0,0);setTimeout(()=>{const h=$("h1",app);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},30)}
-function render(){({home:vHome,masuk:vMasuk,siap:vSiap,selesai:vSelesai,test:vTest,result:vResult,login:vLogin,teacher:vTeacher,nilai:vNilai,nilaiDone:vNilaiDone,obs:vObs,refleksi:vRefleksi,kelompok:vKelompok})[S.view]();$("#btnRole").textContent=["teacher","login","obs","kelompok"].includes(S.view)?"🎒 Siswa":"👩‍🏫 Guru"}
-$("#btnRole").onclick=()=>{if(["teacher","login","obs","kelompok"].includes(S.view)){S.tf.pin=false;go("home")}else go(S.tf.pin?"teacher":"login")};
-
-/* ===================== DRAFT ===================== */
-const DKEY="kuisIEM_draft2";let dmem={};
-function draftLoad(){try{const r=localStorage.getItem(DKEY);if(r)return JSON.parse(r)}catch(e){}return dmem}
-function draftSave(o){dmem=o;try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}}
-const dkey=t=>pkey({nama:S.nama,kelas:S.kelas})+"|"+t;
-function draftPut(){const o=draftLoad();o[dkey(S.tes)]={end:S.run.end,ans:S.run.ans,perm:S.run.perm,tes:S.tes};draftSave(o)}
-function draftDel(){const o=draftLoad();delete o[dkey(S.tes)];draftSave(o)}
-function leftSec(){return Math.max(0,Math.ceil((S.run.end-Date.now())/1000))}
-function startTick(){clearInterval(S.tick);S.tick=setInterval(()=>{const l=leftSec();const el=$("#tm");if(el){el.textContent=mmss(l);el.classList.toggle("low",l<60)}if(l<=0){clearInterval(S.tick);finish(true)}},1000)}
-
-/* ===================== KELOMPOK HETEROGEN ===================== */
+// ================= KELOMPOK HETEROGEN =================
 function bentukKelompokHeterogen(kelas,ukuran=3){
  const DB=dbLoad();
- const siswa=[...new Map(DB.results.filter(r=>nk(r.kelas)===nk(kelas)).map(r=>[pkey(r),r])).values()];
+ const siswa=[...new Map(DB.results.filter(r=>nk(r.kelas)===nk(kelas)&&r.jenisTes==="pre").map(r=>[pkey(r),r])).values()];
+ if(siswa.length<2)return[];
  const pre=siswa.map(s=>{const p=latest(DB.results.filter(r=>pkey(r)===pkey(s)),"pre");return{nama:s.nama,kelas:s.kelas,skor:p?p.skor:0}}).sort((a,b)=>b.skor-a.skor);
- const n=pre.length;if(!n)return[];
- const nKel=Math.ceil(n/ukuran);
+ const n=pre.length,nKel=Math.ceil(n/ukuran);
  const kelompok=Array.from({length:nKel},(_,i)=>({nama:"Kelompok "+(i+1),anggota:[]}));
  let idx=0,arah=1;
  pre.forEach(s=>{
@@ -270,32 +182,105 @@ function daftarKelompok(kelas){
  const rec=(d.kelompok||[]).find(k=>nk(k.kelas)===nk(kelas));
  return rec?rec.kelompok:[];
 }
+function cariKelompokSiswa(kelas,nama){
+ const klg=daftarKelompok(kelas);
+ return klg.find(g=>g.anggota.some(a=>nk(a.nama)===nk(nama)));
+}
+function kartuKelompok(g,myName){
+ const anggota=(g.anggota||[]).slice().sort((a,b)=>b.skor-a.skor);
+ return `<div class="klg-card ${myName&&g.anggota.some(a=>nk(a.nama)===nk(myName))?'mine':''}">
+  <h3>👥 ${esc(g.nama)}</h3>
+  ${anggota.map(a=>{
+    const sk=a.skor||0;const cls=sk>=80?"hi":sk>=60?"md":"lo";
+    const me=myName&&nk(a.nama)===nk(myName);
+    return `<div class="klg-member ${me?'me':''}">
+      <span class="av">${esc((a.nama||"?").slice(0,2).toUpperCase())}</span>
+      <span class="nm">${esc(a.nama)} ${me?'<span class="tag" style="margin-left:4px">kamu</span>':''}</span>
+      <span class="sk ${cls}">${sk}</span>
+    </div>`;
+  }).join("")}
+ </div>`;
+}
+function gridKelompokHTML(kelas,myName){
+ const klg=daftarKelompok(kelas);
+ if(!klg.length)return `<div class="empty-klg">Belum ada kelompok untuk kelas <b>${esc(kelas||"—")}</b>.<br><small>Kelompok terbentuk otomatis setelah siswa selesai Pretest.</small></div>`;
+ return `<div class="klg-grid">${klg.map(g=>kartuKelompok(g,myName)).join("")}</div>`;
+}
 
-/* ===================== HOME ===================== */
+// ================= STATE =================
+let S={view:"home",mode:"tes",nama:"",kelas:"",tes:"pre",run:null,rec:null,tf:{kelas:"",tes:"",pin:false,tab:"ringkasan",bt:"post"},ref:null};
+const app=$("#app");
+function go(v){S.view=v;clearInterval(S.tick);render();window.scrollTo(0,0)}
+function render(){({home:vHome,masuk:vMasuk,siap:vSiap,selesai:vSelesai,test:vTest,result:vResult,login:vLogin,teacher:vTeacher,obs:vObs,refleksi:vRefleksi,kelompokSiswa:vKelompokSiswa})[S.view]();$("#btnRole").textContent=["teacher","login","obs"].includes(S.view)?"🎒 Siswa":"👩‍🏫 Guru"}
+$("#btnRole").onclick=()=>{if(["teacher","login","obs"].includes(S.view)){S.tf.pin=false;go("home")}else go(S.tf.pin?"teacher":"login")};
+
+// ================= DRAFT & TIMER =================
+const DKEY="kuisIEM_draft4";let dmem={};
+function draftLoad(){try{const r=localStorage.getItem(DKEY);if(r)return JSON.parse(r)}catch(e){}return dmem}
+function draftSave(o){dmem=o;try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}}
+const dkey=t=>pkey({nama:S.nama,kelas:S.kelas})+"|"+t;
+function draftPut(){const o=draftLoad();o[dkey(S.tes)]={end:S.run.end,ans:S.run.ans,perm:S.run.perm,tes:S.tes};draftSave(o)}
+function draftDel(){const o=draftLoad();delete o[dkey(S.tes)];draftSave(o)}
+function leftSec(){return Math.max(0,Math.ceil((S.run.end-Date.now())/1000))}
+function startTick(){clearInterval(S.tick);S.tick=setInterval(()=>{const l=leftSec();const el=$("#tm");if(el){el.textContent=mmss(l);el.classList.toggle("low",l<60)}if(l<=0){clearInterval(S.tick);finish(true)}},1000)}
+
+// ================= HOME =================
 function vHome(){
+ const savedName=localStorage.getItem("lastNama")||"";
+ const savedKelas=localStorage.getItem("lastKelas")||"";
+ let klgSiswa=null;
+ if(savedName&&savedKelas)klgSiswa=cariKelompokSiswa(savedKelas,savedName);
  app.innerHTML=`<section class="card hero"><h1>Halo! Siap menguji pemahamanmu? 🚀</h1>
- <p class="mute" style="margin:0">Induksi Elektromagnetik (Fluks Magnetik, Hukum Faraday & Hukum Lenz). Masuk dengan nama dan kelasmu. Kerjakan <b>Pretest</b> sebelum belajar dan <b>Posttest</b> setelah pembelajaran selesai.</p></section>
- <section style="margin-top:12px"><button class="test" id="tesBtn" style="--ac:var(--c-pre)"><span class="ic" aria-hidden="true">🧲</span><h3>Pretest &amp; Posttest</h3><span class="mute">Satu paket tes untuk seluruh materi</span><br><span class="chip">Pretest → Posttest · ${TESTS.pre.Q.length} soal · ${TESTS.pre.menit} menit</span></button></section>
+ <p class="mute" style="margin:0">Induksi Elektromagnetik (Fluks, Faraday, Lenz). Masuk dengan nama dan kelasmu.</p></section>
+ ${klgSiswa?`<section class="card" style="border-color:var(--pri);border-width:2px"><div class="row sp"><div><h2 style="margin:0">👥 Kelompokmu sudah terbentuk!</h2><p class="mute" style="margin:4px 0 0">Kamu tergabung dalam <b>${esc(klgSiswa.nama)}</b>.</p></div><button class="pri" id="lihatKlg">Lihat Kelompok ▶</button></div></section>`:""}
+ <section style="margin-top:12px"><button class="test" id="tesBtn"><span class="ic">🧲</span><h3>Pretest & Posttest</h3><span class="mute">15 soal · 15 menit per tes</span><br><span class="chip">Pretest → Posttest</span></button></section>
+ <section class="card"><h2>👥 Kelompok Saya</h2><p class="mute">Lihat kelompok heterogen hasil Pretest.</p><button id="kelompokBtn" style="width:100%;min-height:48px">Lihat Kelompok ▶</button></section>
  <section class="card"><h2>📝 Refleksi</h2><p class="mute">Isi refleksi setelah tiap pertemuan.</p>
  <div class="row"><button id="ref1" style="flex:1">Refleksi Pertemuan 1</button><button id="ref2" style="flex:1">Refleksi Pertemuan 2</button></div></section>
- <section class="card"><h2>🤝 Penilaian Diri &amp; Teman Sejawat</h2><p class="mute">Diisi setelah kegiatan kelompok.</p><button id="nilaiBtn" style="width:100%;min-height:48px">Isi Penilaian ▶</button></section>`;
+ <section class="card"><h2>🤝 Penilaian Diri & Sejawat</h2><p class="mute">Diisi setelah kegiatan kelompok.</p><button id="nilaiBtn" style="width:100%;min-height:48px">Isi Penilaian ▶</button></section>`;
  $("#tesBtn").onclick=()=>{S.mode="tes";go("masuk")};
+ $("#kelompokBtn").onclick=()=>go("kelompokSiswa");
+ $o("#lihatKlg")&&($o("#lihatKlg").onclick=()=>go("kelompokSiswa"));
  $("#ref1").onclick=()=>{S.mode="refleksi1";go("masuk")};
  $("#ref2").onclick=()=>{S.mode="refleksi2";go("masuk")};
  $("#nilaiBtn").onclick=()=>{S.mode="nilai";go("masuk")};
 }
 
-/* ===================== MASUK ===================== */
-function vMasuk(){const nilai=S.mode==="nilai";const refl=S.mode.startsWith("refleksi");
- app.innerHTML=`<section class="card hero"><h1>${nilai?"Penilaian Diri & Sejawat":refl?"Refleksi Pembelajaran":"🧲 Pretest & Posttest"}</h1><p class="mute" style="margin:0">Masukkan nama lengkap dan kelasmu.</p></section>
- <section class="card"><div class="grid g2"><div><label for="nama">Nama lengkap</label><input id="nama" value="${esc(S.nama)}" placeholder="mis. Siti Aminah"></div>
- <div><label for="kelas">Kelas</label><input id="kelas" value="${esc(S.kelas)}" placeholder="mis. XI-1"></div></div>
- <p class="err" id="msg" role="alert"></p><div class="row"><button class="pri" id="lanjut" style="flex:1;min-height:52px;font-size:1.05rem">Lanjut ▶</button><button id="kembali">← Ganti pilihan</button></div></section>`;
+// ================= KELOMPOK SISWA =================
+function vKelompokSiswa(){
+ const nama=localStorage.getItem("lastNama")||S.nama||"";
+ const kelas=localStorage.getItem("lastKelas")||S.kelas||"";
+ if(!nama||!kelas){
+  app.innerHTML=`<section class="card hero"><h1>👥 Kelompok Saya</h1></section>
+  <section class="card"><p>Masukkan nama & kelas dulu untuk melihat kelompokmu.</p>
+  <button class="pri" id="masuk">Masuk ▶</button><button id="home">← Beranda</button></section>`;
+  $("#masuk").onclick=()=>{S.mode="kelompok";go("masuk")};
+  $("#home").onclick=()=>go("home");
+  return;
+ }
+ const myKlg=cariKelompokSiswa(kelas,nama);
+ const klgList=daftarKelompok(kelas);
+ app.innerHTML=`<section class="card hero"><h1>👥 Kelompok Saya</h1><p class="mute" style="margin:0">${esc(nama)} · ${esc(kelas)}</p></section>
+ ${myKlg?`<section class="card" style="border-color:var(--pri);border-width:2px"><h2>Kelompokmu: <span style="color:var(--pri)">${esc(myKlg.nama)}</span></h2><p class="mute">Kamu berada di kelompok ini. Berikut anggotanya:</p>${kartuKelompok(myKlg,nama)}</section>`:`<section class="card"><div class="empty-klg">Kamu belum tergabung dalam kelompok.<br><small>Kelompok terbentuk otomatis setelah semua siswa selesai Pretest.</small></div></section>`}
+ <section class="card"><h2>Semua Kelompok di ${esc(kelas)}</h2><p class="mute">${klgList.length} kelompok terbentuk dari hasil Pretest.</p>${gridKelompokHTML(kelas,nama)}</section>
+ <div class="row"><button class="pri" id="back">← Beranda</button></div>`;
+ $("#back").onclick=()=>go("home");
+}
+
+// ================= MASUK =================
+function vMasuk(){
+ const nilai=S.mode==="nilai",refl=S.mode.startsWith("refleksi"),klgp=S.mode==="kelompok";
+ app.innerHTML=`<section class="card hero"><h1>${nilai?"Penilaian Diri & Sejawat":refl?"Refleksi Pembelajaran":klgp?"Kelompok Saya":"🧲 Pretest & Posttest"}</h1><p class="mute" style="margin:0">Masukkan nama lengkap dan kelasmu.</p></section>
+ <section class="card"><div class="grid g2"><div><label>Nama lengkap</label><input id="nama" value="${esc(S.nama||localStorage.getItem('lastNama')||'')}"></div>
+ <div><label>Kelas</label><input id="kelas" value="${esc(S.kelas||localStorage.getItem('lastKelas')||'')}"></div></div>
+ <p class="err" id="msg"></p><div class="row"><button class="pri" id="lanjut" style="flex:1;min-height:52px">Lanjut ▶</button><button id="kembali">← Kembali</button></div></section>`;
  $("#kembali").onclick=()=>go("home");
  const lanjut=()=>{S.nama=$("#nama").value.trim();S.kelas=$("#kelas").value.trim().toUpperCase();
-  if(S.nama.length<2||!S.kelas){$("#msg").textContent="Isi nama dan kelas dulu.";(S.nama.length<2?$("#nama"):$("#kelas")).focus();return}
+  if(S.nama.length<2||!S.kelas){$("#msg").textContent="Isi nama dan kelas dulu.";return}
+  try{localStorage.setItem("lastNama",S.nama);localStorage.setItem("lastKelas",S.kelas)}catch(e){}
   if(nilai){S.nv=null;go("nilai");return}
-  if(refl){const pt=+S.mode.slice(-1);S.ref={};go("refleksi");window.__pt=pt;return}
+  if(refl){S.ref={};window.__pt=+S.mode.slice(-1);go("refleksi");return}
+  if(klgp){go("kelompokSiswa");return}
   const me=pkey({nama:S.nama,kelas:S.kelas});
   const mine=dbLoad().results.filter(r=>pkey(r)===me),hasPre=mine.some(r=>r.jenisTes==="pre"),hasPost=mine.some(r=>r.jenisTes==="post");
   const ds=draftLoad(),dt=["pre","post"].find(t=>ds[me+"|"+t]);
@@ -306,67 +291,53 @@ function vMasuk(){const nilai=S.mode==="nilai";const refl=S.mode.startsWith("ref
  $("#lanjut").onclick=lanjut;$("#kelas").onkeydown=e=>{if(e.key==="Enter")lanjut()};
 }
 
-/* ===================== REFLEKSI ===================== */
+// ================= REFLEKSI =================
 function vRefleksi(){
  const pt=window.__pt||1;
  if(!S.ref)S.ref={};
  if(!S.ref[pt])S.ref[pt]=Array(REFLEKSI[pt].length).fill("");
  const jw=S.ref[pt];
  app.innerHTML=`<section class="card hero"><h1>📝 Refleksi Pertemuan ${pt}</h1><p class="mute" style="margin:0">${esc(S.nama)} · ${esc(S.kelas)}</p></section>
- <section class="card">
- ${REFLEKSI[pt].map((q,i)=>`<label for="rf${i}">${i+1}. ${esc(q)}</label><textarea id="rf${i}" rows="3" data-ri="${i}">${esc(jw[i]||"")}</textarea>`).join("")}
- </section>
- <p class="err" id="rfe" role="alert"></p>
- <div class="row"><button class="pri" id="rfs" style="flex:1;min-height:50px">Simpan Refleksi ✔</button><button id="rfb">Kembali</button></div>`;
+ <section class="card">${REFLEKSI[pt].map((q,i)=>`<label>${i+1}. ${esc(q)}</label><textarea rows="3" data-ri="${i}">${esc(jw[i]||"")}</textarea>`).join("")}</section>
+ <p class="err" id="rfe"></p><div class="row"><button class="pri" id="rfs" style="flex:1;min-height:50px">Simpan ✔</button><button id="rfb">Kembali</button></div>`;
  $$("[data-ri]").forEach(t=>t.oninput=()=>{jw[+t.dataset.ri]=t.value});
  $("#rfb").onclick=()=>go("home");
- $("#rfs").onclick=()=>{if(jw.some(x=>!x||x.trim().length<3)){$("#rfe").textContent="Semua pertanyaan wajib diisi.";return}
-  const d=dbLoad();const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),tipe:"refleksi",pertemuan:pt,nama:S.nama,kelas:S.kelas,jawaban:jw.slice(),tanggal:new Date().toISOString()};
+ $("#rfs").onclick=()=>{if(jw.some(x=>!x||x.trim().length<3)){$("#rfe").textContent="Semua wajib diisi.";return}
+  const d=dbLoad();const rec={id:Date.now().toString(36),tipe:"refleksi",pertemuan:pt,nama:S.nama,kelas:S.kelas,jawaban:jw.slice(),tanggal:new Date().toISOString()};
   d.nilai=d.nilai.filter(n=>!(n.tipe==="refleksi"&&n.pertemuan===pt&&pkey(n)===pkey(rec)));
-  d.nilai.push(rec);dbSave(d);toast("Refleksi tersimpan.");go("home")};
+  d.nilai.push(rec);dbSave(d);toast("Tersimpan.");go("home")};
 }
 
-/* ===================== SIAP ===================== */
+// ================= SIAP & TES =================
 function vSiap(){const t=TESTS[S.tes],post=t.tipe==="post";
- const pre=post?latest(dbLoad().results.filter(r=>pkey(r)===pkey({nama:S.nama,kelas:S.kelas})),"pre"):null;
- app.innerHTML=`<section class="card hero"><h1>${t.ic} ${t.nama}</h1><p class="mute" style="margin:0">Induksi Elektromagnetik</p></section>
- <section class="card"><h2>Halo, ${esc(S.nama)} (${esc(S.kelas)})!</h2>
- <p>${post?`Pretest-mu sudah tercatat${pre?` (skor ${pre.skor})`:""}. Sekarang waktunya <b>Posttest</b>.`:`Kamu akan mengerjakan <b>Pretest</b>. Setelah selesai, sistem akan otomatis membentuk <b>kelompok heterogen</b> berdasarkan hasilmu.`}</p>
- <ul><li>${t.Q.length} soal pilihan ganda, waktu <b>${t.menit} menit</b>.</li><li>Tes <b>hanya bisa dikerjakan satu kali</b>.</li></ul>
- <div class="row"><button class="pri" id="mulai" style="flex:1;min-height:52px">Mulai Tes ▶</button><button id="kembali">← Kembali</button></div></section>`;
+ app.innerHTML=`<section class="card hero"><h1>${t.ic} ${t.nama}</h1></section>
+ <section class="card"><h2>Halo, ${esc(S.nama)}!</h2><p>${post?"Waktunya Posttest.":"Kamu akan mengerjakan Pretest. Setelah selesai, sistem akan otomatis membentuk <b>kelompok heterogen</b> berdasarkan hasilmu."}</p>
+ <ul><li>${t.Q.length} soal, waktu ${t.menit} menit.</li><li>Hanya bisa dikerjakan satu kali.</li></ul>
+ <div class="row"><button class="pri" id="mulai" style="flex:1;min-height:52px">Mulai ▶</button><button id="kembali">← Kembali</button></div></section>`;
  $("#mulai").onclick=startTest;$("#kembali").onclick=()=>go("masuk")}
 
-/* ===================== TEST ===================== */
 function startTest(){const t=TESTS[S.tes];S.run={i:0,ans:Array(t.Q.length).fill(-1),perm:t.Q.map(q=>shuffle([0,1,2,3])),end:Date.now()+t.menit*60000};draftPut();go("test");startTick()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function qText(i){const t=TESTS[S.tes],q=t.Q[i],p=S.run.perm[i];return`Soal nomor ${i+1}. ${q.q} `+p.map((oi,k)=>`Pilihan ${LET[k]}. ${q.o[oi]}.`).join(" ")}
 function vTest(){const t=TESTS[S.tes],r=S.run,n=t.Q.length;
- app.innerHTML=`<section class="card"><div class="row sp"><h1 style="font-size:1.2rem">${t.ic} ${t.nama}</h1><span class="timer" id="tm">${mmss(leftSec())}</span></div>
- <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r.ans.filter(x=>x>=0).length}"><i style="width:${r.ans.filter(x=>x>=0).length/n*100}%"></i></div>
+ app.innerHTML=`<section class="card"><div class="row sp"><h1>${t.ic} ${t.nama}</h1><span class="timer" id="tm">${mmss(leftSec())}</span></div>
+ <div class="bar"><i style="width:${r.ans.filter(x=>x>=0).length/n*100}%"></i></div>
  <nav class="nav">${t.Q.map((_,k)=>`<button data-n="${k}" class="${k===r.i?"cur":""} ${r.ans[k]>=0?"done":""}">${k+1}</button>`).join("")}</nav></section>
- <section class="card"><div class="row sp"><span class="tag">Soal ${r.i+1}/${n}</span><span class="tag">${t.Q[r.i].c} · ${t.Q[r.i].i}</span></div>
- <h2 id="qq" style="margin-top:12px;font-weight:600;white-space:pre-line">${esc(t.Q[r.i].q)}</h2>
- <div role="radiogroup" aria-labelledby="qq">${r.perm[r.i].map((oi,k)=>`<button class="opt" role="radio" aria-checked="${r.ans[r.i]===oi}" data-o="${oi}"><span class="k">${LET[k]}</span><span>${esc(t.Q[r.i].o[oi])}</span></button>`).join("")}</div>
- <div class="row sp" style="margin-top:14px"><button id="bc">🔊 Bacakan Soal</button><div class="row"><button id="pv" ${r.i===0?"disabled":""}>◀ Sebelumnya</button>${r.i<n-1?`<button class="pri" id="nx">Berikutnya ▶</button>`:`<button class="pri" id="fin">Selesai ✔</button>`}</div></div></section>`;
- $$("[data-n]").forEach(b=>b.onclick=()=>{r.i=+b.dataset.n;stopSpeak();vTest()});
+ <section class="card"><div class="row sp"><span class="tag">Soal ${r.i+1}/${n}</span><span class="tag">${t.Q[r.i].i}</span></div>
+ <h2 style="margin-top:12px;white-space:pre-line">${esc(t.Q[r.i].q)}</h2>
+ <div>${r.perm[r.i].map((oi,k)=>`<button class="opt" role="radio" aria-checked="${r.ans[r.i]===oi}" data-o="${oi}"><span class="k">${LET[k]}</span><span>${esc(t.Q[r.i].o[oi])}</span></button>`).join("")}</div>
+ <div class="row sp" style="margin-top:14px"><div class="row"><button id="pv" ${r.i===0?"disabled":""}>◀</button>${r.i<n-1?`<button class="pri" id="nx">Berikutnya ▶</button>`:`<button class="pri" id="fin">Selesai ✔</button>`}</div></div></section>`;
+ $$("[data-n]").forEach(b=>b.onclick=()=>{r.i=+b.dataset.n;vTest()});
  $$("[data-o]").forEach(b=>b.onclick=()=>pick(+b.dataset.o));
- $("#bc").onclick=()=>speak(qText(r.i));
- $("#pv").onclick=()=>{if(r.i>0){r.i--;stopSpeak();vTest()}};
- const nx=$("#nx");if(nx)nx.onclick=()=>{r.i++;stopSpeak();vTest()};
+ $("#pv").onclick=()=>{if(r.i>0){r.i--;vTest()}};
+ const nx=$("#nx");if(nx)nx.onclick=()=>{r.i++;vTest()};
  const fin=$("#fin");if(fin)fin.onclick=()=>finish(false)}
 function pick(oi){const r=S.run;r.ans[r.i]=oi;$$("[data-o]").forEach(b=>b.setAttribute("aria-checked",String(+b.dataset.o===oi)));
  const nb=$(`[data-n="${r.i}"]`);nb.classList.add("done");const c=r.ans.filter(x=>x>=0).length,n=r.ans.length;
- const pb=$(".bar");pb.setAttribute("aria-valuenow",c);$("i",pb).style.width=c/n*100+"%";draftPut()}
-document.addEventListener("keydown",e=>{
- if(S.view!=="test"||document.querySelector(".modal")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
- const r=S.run,n=r.ans.length;
- if(e.key==="ArrowRight"&&r.i<n-1){r.i++;stopSpeak();vTest();e.preventDefault()}
- else if(e.key==="ArrowLeft"&&r.i>0){r.i--;stopSpeak();vTest();e.preventDefault()}
-});
+ $(".bar i").style.width=c/n*100+"%";draftPut()}
 function finish(auto){const r=S.run,un=r.ans.filter(x=>x<0).length;
  const go2=()=>{clearInterval(S.tick);draftDel();const t=TESTS[S.tes];const benar=t.Q.filter((q,i)=>r.ans[i]===q.a).length;const skor=Math.round(benar/t.Q.length*100);
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nama:S.nama,kelas:S.kelas,jenisTes:S.tes,jawaban:r.ans.slice(),skor,tanggal:new Date().toISOString(),kategori:kat(skor)};
-  const d=dbLoad();const ex=d.results.concat(d.nilai).find(x=>pkey(x)===pkey(rec));if(ex){rec.nama=ex.nama;rec.kelas=ex.kelas}
+  const d=dbLoad();
   d.results.push(rec);
   // ==== AUTO BENTUK KELOMPOK SETELAH PRETEST ====
   if(S.tes==="pre"){
@@ -379,237 +350,99 @@ function finish(auto){const r=S.run,un=r.ans.filter(x=>x<0).length;
   }
   dbSave(d);S.rec=rec;go("result")};
  if(auto){document.querySelector(".modal")&&$(".modal").remove();go2();return}
- if(un>0)confirmBox(`Masih ada <b>${un}</b> soal belum dijawab. Tetap selesaikan?`,"Ya, selesai",go2);else go2()}
+ if(un>0)confirmBox(`Masih ada ${un} soal belum dijawab. Tetap selesaikan?`,"Ya",go2);else go2()}
 
-/* ===================== RESULT PRETEST ===================== */
-function vResultPre(){const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.jawaban.filter((a,i)=>a===t.Q[i].a).length;
- const klg=daftarKelompok(rec.kelas);
- const myKlg=klg.find(g=>g.anggota.some(a=>nk(a.nama)===nk(rec.nama)));
- app.innerHTML=`<section class="card" style="text-align:center"><h1>Pretest selesai ✔</h1><p class="mute">${esc(rec.nama)} · ${esc(rec.kelas)} · ${t.nama}</p>
- <div class="score">${rec.skor}<span style="font-size:1.2rem" class="mute">/100</span></div><p>${benar} dari ${t.Q.length} soal benar</p>
- <span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
- <p style="margin-top:12px">Kamu akan mempelajarinya selama pembelajaran. Posttest dikerjakan setelah pembelajaran selesai. Pembahasan soal ditampilkan setelah Posttest.</p>
- <div class="row" style="justify-content:center"><button id="bh">🔊 Bacakan Hasil</button><button class="pri" id="sls">Selesai</button></div></section>
- ${myKlg?`<section class="card"><h2>👥 Kelompokmu</h2><p>Kamu tergabung dalam <b>${esc(myKlg.nama)}</b>. Anggota:</p><ul>${myKlg.anggota.map(a=>`<li>${esc(a.nama)} — skor Pretest ${a.skor}</li>`).join("")}</ul></section>`:""}
- ${iktpCard(rec)}`;
- $("#bh").onclick=()=>speak(`Pretest selesai. Skor ${rec.skor} dari 100. Kategori ${rec.kategori}.`);
- $("#sls").onclick=()=>go("home")}
-
-/* ===================== IKTP CARD ===================== */
-function iktpCard(rec){const st=iktpStats(rec.jenisTes,rec.jawaban),ks=Object.keys(st).sort(),post=TESTS[rec.jenisTes].tipe==="post";
- const okN=ks.filter(k=>st[k].ok).length;
- const mine=dbLoad().results.filter(r=>pkey(r)===pkey(rec)),pre=latest(mine,"pre"),pst=pre&&post?iktpStats(pre.jenisTes,pre.jawaban):null;
- const msg=post?(okN===ks.length?"Selamat! Semua IKTP tercapai.":`${okN} dari ${ks.length} IKTP tercapai.`):"Ini pemetaan awal.";
- return`<section class="card"><h2>Ketercapaian IKTP</h2><p class="mute">Tercapai bila ≥${IKTP_MIN*100}% soal benar.</p><p><b>${msg}</b></p>
- ${ks.map(k=>{const v=st[k];return`<div style="margin:10px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><div class="row sp"><b>IKTP ${k}</b><span class="pill ${v.ok?"p-ok":"p-bad"}">${v.ok?"✔ Tercapai":"✘ Belum"}</span></div>
- <p style="margin:4px 0">${esc(IKTP[k].t)}</p><div class="hbar"><div class="t"><i style="width:${v.pct}%;background:${v.ok?"var(--ok)":"var(--bad)"}"></i></div><span>${v.b}/${v.n}</span></div>
- ${pst&&pst[k]?`<p class="mute" style="margin:2px 0">Pretest ${pst[k].pct}% → Posttest ${v.pct}%</p>`:""}
- ${v.ok?"":`<p style="margin:4px 0"><b>Umpan balik:</b> ${esc(IKTP[k].f)}</p>`}</div>`}).join("")}</section>`}
-
-/* ===================== RESULT POST ===================== */
-function progress(rec){const mine=dbLoad().results.filter(r=>pkey(r)===pkey(rec));const pre=latest(mine,"pre"),post=latest(mine,"post");
- if(!pre||!post)return"";const g=ngain(pre.skor,post.skor);
- return`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card))"><span>📈 Perkembanganmu:</span><b>Pretest ${pre.skor}</b><span>→</span><b>Posttest ${post.skor}</b><span class="pill ${post.skor>=pre.skor?"p-ok":"p-mid"}">${post.skor-pre.skor>=0?"+":""}${post.skor-pre.skor} poin${g===null?"":" · N-Gain "+g+" ("+ngLabel(g)+")"}</span></div>`}
-function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();const rec=S.rec,t=TESTS[rec.jenisTes],st=indStats(rec.jenisTes,rec.jawaban),wk=weak(rec.jenisTes,rec.jawaban),benar=rec.jawaban.filter((a,i)=>a===t.Q[i].a).length;
- const rek=rec.kategori==="Siap"?"Hebat! Kamu siap lanjut.":rec.kategori==="Cukup"?"Sudah cukup baik. Perkuat indikator lemah.":"Ikuti bimbingan guru dan pelajari ulang materi.";
- app.innerHTML=`<section class="card" style="text-align:center"><h1>Hasil ${t.nama}</h1><p class="mute">${esc(rec.nama)} · ${esc(rec.kelas)}</p>
- <div class="score">${rec.skor}<span style="font-size:1.2rem" class="mute">/100</span></div>
- <p>${benar} dari ${t.Q.length} soal benar</p><span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
- <p style="margin-top:12px">${rek}</p>${progress(rec)}</section>
- ${iktpCard(rec)}
- <section class="card"><h2>Ketuntasan per indikator</h2>${Object.entries(st).map(([k,v])=>{const p=Math.round(v.b/v.n*100);return`<div class="hbar"><span style="width:150px">${esc(k)}</span><div class="t"><i style="width:${p}%;background:${p>=60?"var(--ok)":"var(--bad)"}"></i></div><span>${v.b}/${v.n}</span></div>`}).join("")}</section>
- <section class="card"><h2>Rekomendasi</h2>${wk.length?`<ul>${wk.map(k=>`<li><b>${esc(k)}</b>: ${esc(REK[k])}</li>`).join("")}</ul>`:`<p>Semua indikator baik. 🎉</p>`}</section>
- <div class="row"><button class="pri" id="ulang">← Beranda</button></div>`;
+// ================= RESULT =================
+function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();
+ const rec=S.rec,t=TESTS[rec.jenisTes];
+ app.innerHTML=`<section class="card" style="text-align:center"><h1>Hasil ${t.nama}</h1><p>${esc(rec.nama)}</p>
+ <div class="score">${rec.skor}</div><span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="pri" id="ulang">← Beranda</button></div></section>`;
  $("#ulang").onclick=()=>go("home")}
 
-/* ===================== SISWA: SELESAI ===================== */
-function vSelesai(){const mine=dbLoad().results.filter(r=>pkey(r)===pkey({nama:S.nama,kelas:S.kelas})),pre=latest(mine,"pre"),post=latest(mine,"post");
- app.innerHTML=`<section class="card" style="text-align:center"><h1>Sudah selesai ✔</h1><p>${esc(S.nama)} (${esc(S.kelas)}) telah mengerjakan Pretest dan Posttest.</p>
- <p><b>Pretest ${pre?pre.skor:"–"}</b> → <b>Posttest ${post?post.skor:"–"}</b></p>
- <div class="row" style="justify-content:center"><button class="pri" id="lihat">Lihat hasil Posttest</button><button id="lain">Beranda</button></div></section>`;
- $("#lihat").onclick=()=>{S.rec=post;go("result")};$("#lain").onclick=()=>go("home")}
+function vResultPre(){const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.jawaban.filter((a,i)=>a===t.Q[i].a).length;
+ const myKlg=cariKelompokSiswa(rec.kelas,rec.nama);
+ app.innerHTML=`<section class="card" style="text-align:center"><h1>Pretest selesai ✔</h1><p>${esc(rec.nama)} · ${esc(rec.kelas)}</p>
+ <div class="score">${rec.skor}</div><p>${benar} dari ${t.Q.length} soal benar</p>
+ <span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span></section>
+ ${myKlg?`<section class="card" style="border-color:var(--pri);border-width:2px"><h2>🎉 Kelompokmu sudah terbentuk!</h2><p>Kamu tergabung dalam <b>${esc(myKlg.nama)}</b>. Berikut anggotanya:</p>${kartuKelompok(myKlg,rec.nama)}<button class="pri" id="liatSemua" style="width:100%;margin-top:12px">Lihat Semua Kelompok ▶</button></section>`:`<section class="card"><div class="empty-klg">Menunggu teman sekelas menyelesaikan Pretest untuk membentuk kelompok.</div></section>`}
+ <div class="row"><button class="pri" id="sls">Selesai ▶</button></div>`;
+ $o("#liatSemua")&&($o("#liatSemua").onclick=()=>go("kelompokSiswa"));
+ $("#sls").onclick=()=>go("home")}
 
-/* ===================== LOGIN GURU ===================== */
+// ================= MODAL & TOAST =================
+function modal(html,onMount){const m=document.createElement("div");m.className="modal";m.innerHTML='<div>'+html+'</div>';document.body.appendChild(m);const close=()=>m.remove();m.addEventListener("keydown",e=>{if(e.key==="Escape")close()});onMount&&onMount(m,close);return close}
+function confirmBox(msg,yes,cb,danger){modal(`<p>${msg}</p><div class="row"><button class="pri ${danger?"danger":""}" data-y>${yes}</button><button data-n>Batal</button></div>`,(m,c)=>{$("[data-y]",m).onclick=()=>{c();cb()};$("[data-n]",m).onclick=c})}
+function toast(m){const d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:99;font-weight:bold";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+// ================= TEACHER =================
 function vLogin(){app.innerHTML=`<section class="card" style="max-width:420px;margin:20px auto"><h1>Halaman Guru 👩‍🏫</h1>
- <label for="pin">PIN 6 digit</label><input id="pin" type="password" inputmode="numeric" maxlength="6"><p class="err" id="pe"></p>
- <button class="pri" id="ok" style="width:100%">Masuk</button><p class="mute" style="font-size:.85rem">PIN bawaan: 123456</p></section>`;
- const t=()=>{if($("#pin").value===dbLoad().pin){S.tf.pin=true;go("teacher")}else{$("#pe").textContent="PIN salah.";$("#pin").select()}};
+ <label>PIN 6 digit</label><input id="pin" type="password" maxlength="6"><p class="err" id="pe"></p>
+ <button class="pri" id="ok" style="width:100%">Masuk</button><p class="mute">PIN bawaan: 123456</p></section>`;
+ const t=()=>{if($("#pin").value===dbLoad().pin){S.tf.pin=true;go("teacher")}else{$("#pe").textContent="PIN salah."}};
  $("#ok").onclick=t;$("#pin").onkeydown=e=>{if(e.key==="Enter")t()}}
 
-/* ===================== TEACHER ===================== */
-function people(rs,nl,ob){nl=nl||[];ob=ob||[];const m=new Map();const get=r=>{const k=pkey(r);if(!m.has(k))m.set(k,{k,nama:r.nama,kelas:r.kelas,all:[],diri:[],sj:[],ob:[]});return m.get(k)};
- rs.forEach(r=>get(r).all.push(r));nl.forEach(n=>{const p=get(n);(n.tipe==="diri"?p.diri:p.sj).push(n)});ob.forEach(o=>o.anggota.forEach(a=>get(a).ob.push({pt:o.pertemuan,s:(o.ov&&o.ov[pkey(a)]&&o.ov[pkey(a)].some(v=>v>0)?o.ov[pkey(a)].map((v,i)=>v>0?v:o.skor[i]):o.skor),cat:o.catatan,kel:o.kelompok})));
- return[...m.values()].map(p=>{Object.keys(TESTS).forEach(k=>{p[k]=latest(p.all,k)});
-  p.fin=p.post||p.pre;const g0=p.pre&&p.post?ngain(p.pre.skor,p.post.skor):null;p.g=typeof g0==="number"?g0:undefined;
-  p.dr=p.diri.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0];p.drPct=p.dr?Math.round(p.dr.jawaban.reduce((x,y)=>x+y,0)/(2*SELF_Q.length)*100):null;
-  p.dr13=p.dr?Math.round(p.dr.jawaban.slice(0,3).reduce((x,y)=>x+y,0)/6*100):null;
-  p.kes=(p.dr13!==null&&p.post)?kesLabel(p.dr13-p.post.skor):null;
-  p.obP=[1,2].map(t=>{const x=p.ob.filter(y=>y.pt===t);return x.length?r2(m5(x.map(y=>m5(y.s)))):null});p.obK=OBS_A.map((_,i)=>p.ob.length?r2(m5(p.ob.map(y=>y.s[i]))):null);p.obAvg=p.ob.length?r2(m5(p.ob.map(y=>m5(y.s)))):null;
-  p.sjK=PEER_K.map((_,ki)=>p.sj.length?Math.round(p.sj.reduce((x,n)=>x+n.skor[ki],0)/p.sj.length*100)/100:null);
-  p.sjAvg=p.sj.length?Math.round(p.sjK.reduce((x,y)=>x+y,0)/PEER_K.length*100)/100:null;return p}).sort((a,b)=>(a.kelas+a.nama).localeCompare(b.kelas+b.nama))}
-function filtered(){const d=dbLoad();return d.results.filter(r=>(!S.tf.kelas||r.kelas===S.tf.kelas)&&(!S.tf.tes||r.jenisTes===S.tf.tes)).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))}
-const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:"–";
-const sc=r=>r?`<td class="num ${cellCls(r.skor)}">${r.skor}</td>`:`<td class="num mute">–</td>`;
-const TABS=[["ringkasan","📊 Ringkasan"],["nilai","📋 Nilai"],["kelompok","👥 Kelompok"],["refleksi","📝 Refleksi"],["iktp","🎯 IKTP"],["butir","🧮 Butir"],["diri","🤝 Diri & Sejawat"],["obs","👁 Observasi"],["tl","🧭 Tindak Lanjut"],["riwayat","🕘 Riwayat"],["set","⚙ Pengaturan"]];
-
-function vTeacher(){const DB=dbLoad(),all=DB.results,NL=DB.nilai.filter(n=>!S.tf.kelas||n.kelas===S.tf.kelas),OB=DB.obs.filter(o=>!S.tf.kelas||o.kelas===S.tf.kelas),rs=filtered(),kelasList=[...new Set(all.map(r=>r.kelas).concat(DB.kelompok.map(k=>k.kelas)))].filter(Boolean).sort();
- const pp=people(all.filter(r=>!S.tf.kelas||r.kelas===S.tf.kelas),NL,OB);
- const av=k=>avg(pp.filter(p=>p[k]).map(p=>p[k].skor));
- const gs=pp.filter(p=>typeof p.g==="number").map(p=>p.g);
- const siap=pp.filter(p=>p.fin&&p.fin.skor>=80).length,belum=pp.filter(p=>p.fin&&p.fin.skor<80).length;
- const grp={Siap:[],Cukup:[],"Perlu Bimbingan":[]};pp.forEach(p=>p.fin&&grp[p.fin.kategori].push(p));
- const itemTk=S.tf.bt||"post";const ipp=pp.filter(p=>p[itemTk]);
- const ia=TESTS[itemTk].Q.map((q,i)=>{const n=ipp.length,salah=ipp.filter(p=>p[itemTk].jawaban[i]!==q.a).length;return{i,q,n,salah,p:n?Math.round(salah/n*100):0}});
- const top=ia.filter(o=>o.salah).sort((a,b)=>b.p-a.p).slice(0,5);
- const bars=[["pre","Pretest"],["post","Posttest"]];
+const TABS=[["ringkasan","📊 Ringkasan"],["kelompok","👥 Kelompok"],["refleksi","📝 Refleksi"],["obs","👁 Observasi"],["set","⚙ Pengaturan"]];
+function vTeacher(){
+ const DB=dbLoad();
+ const kelasList=[...new Set(DB.results.map(r=>r.kelas).concat(DB.kelompok.map(k=>k.kelas)))].filter(Boolean).sort();
  const tab=TABS.some(t=>t[0]===S.tf.tab)?S.tf.tab:"ringkasan";
  const PG={
- ringkasan:()=>`<section class="grid g3" style="margin-top:12px"><div class="stat"><span class="mute">👥 Siswa</span><b>${pp.length}</b><span class="mute">${rs.length} pengerjaan</span></div>
- <div class="stat"><span class="mute">🟢 Siap (≥80)</span><b>${siap}</b></div>
- <div class="stat"><span class="mute">🔴 Belum siap</span><b>${belum}</b></div>
- <div class="stat"><span class="mute">📈 Rata N-Gain</span><b>${gs.length?avg(gs):"–"}</b><span class="mute">${gs.length?ngLabel(avg(gs)):""}</span></div></section>`,
- nilai:()=>`<section class="card"><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th class="num">Pre</th><th class="num">Post</th><th class="num">Selisih</th><th class="num">N-Gain</th><th>Status</th></tr></thead><tbody>
- ${pp.length?pp.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${sc(p.pre)}${sc(p.post)}<td class="num">${p.pre&&p.post?(p.post.skor-p.pre.skor>=0?"+":"")+(p.post.skor-p.pre.skor):"–"}</td><td class="num">${typeof p.g==="number"?p.g:"–"}</td><td>${p.fin?`<span class="pill ${katCls(p.fin.kategori)}">${katIc(p.fin.kategori)} ${p.fin.kategori}</span>`:"–"}</td></tr>`).join(""):`<tr><td colspan="7" class="mute">Belum ada data.</td></tr>`}</tbody></table></div></section>`,
- kelompok:()=>`<section class="card"><div class="row sp"><h2 style="margin:0">👥 Kelompok Heterogen</h2><button class="small pri" id="genKlg">🔄 Generate ulang</button></div>
- <p class="mute">Kelompok dibentuk otomatis dari skor Pretest (snake method) setelah siswa selesai Pretest.</p>
- ${(()=>{const klg=daftarKelompok(S.tf.kelas||(kelasList[0]||""));return klg.length?klg.map(g=>`<div class="tl ok" style="border-color:var(--line)"><div class="row sp"><b>${esc(g.nama)}</b><span class="tag">${g.anggota.length} anggota</span></div><div class="klg">${g.anggota.map(a=>`<span class="b">${esc(a.nama)} <small class="mute">(${a.skor})</small></span>`).join("")}</div></div>`).join(""):`<p class="mute">Belum ada kelompok untuk ${esc(S.tf.kelas||"kelas ini")}. Pastikan siswa sudah mengerjakan Pretest.</p>`})()}</section>`,
- refleksi:()=>`<section class="card"><h2>📝 Refleksi Siswa</h2><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Pertemuan</th><th>Jawaban</th><th>Tanggal</th></tr></thead><tbody>
- ${(()=>{const rf=NL.filter(n=>n.tipe==="refleksi").sort((a,b)=>b.tanggal.localeCompare(a.tanggal));return rf.length?rf.map(n=>`<tr><td>${esc(n.nama)}</td><td>${esc(n.kelas)}</td><td class="num">P${n.pertemuan}</td><td style="white-space:normal;min-width:300px">${n.jawaban.map((j,i)=>`<b>Q${i+1}:</b> ${esc(j)}<br>`).join("")}</td><td>${fmtDate(n.tanggal)}</td></tr>`).join(""):`<tr><td colspan="5" class="mute">Belum ada refleksi.</td></tr>`})()}</tbody></table></div></section>`,
- iktp:()=>iktpHtml(pp),
- butir:()=>`<section class="card"><div style="max-width:320px"><label>Tes</label><select id="bt"><option value="pre" ${itemTk==="pre"?"selected":""}>Pretest</option><option value="post" ${itemTk==="post"?"selected":""}>Posttest</option></select></div>
- <div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th>${ia.map(o=>`<th class="num">${o.i+1}</th>`).join("")}<th>Skor</th></tr></thead><tbody>
- ${ipp.length?ipp.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${p[itemTk].jawaban.map((a,i)=>{const q=TESTS[itemTk].Q[i];return a<0?`<td class="num mute">–</td>`:a===q.a?`<td class="num cell-ok">✓</td>`:`<td class="num cell-bad">✗</td>`}).join("")}<td class="num">${p[itemTk].skor}</td></tr>`).join(""):`<tr><td colspan="${ia.length+3}" class="mute">Belum ada data.</td></tr>`}</tbody></table></div>
- ${top.length?`<h3>Soal paling banyak salah</h3><ol>${top.map(o=>`<li>Soal ${o.i+1} (${o.q.c}) — ${o.p}% salah</li>`).join("")}</ol>`:""}</section>`,
- diri:()=>nilaiHtml(pp,NL),
- obs:()=>obsHtml(pp,OB),
- tl:()=>`<section class="card"><div class="tl ok"><h3>🟢 Siap (≥80)</h3><p>${grp.Siap.map(p=>esc(p.nama)).join(", ")||"–"}</p><p class="mute">Beri soal HOTS / tutor sebaya.</p></div>
- <div class="tl mid"><h3>🟡 Cukup (60–79)</h3>${grp.Cukup.map(p=>`<p><b>${esc(p.nama)}</b> — lemah: ${weak(p.fin.jenisTes,p.fin.jawaban).join(", ")||"–"}</p>`).join("")||"<p>–</p>"}</div>
- <div class="tl bad"><h3>🔴 Perlu Bimbingan (&lt;60)</h3>${grp["Perlu Bimbingan"].map(p=>`<p><b>${esc(p.nama)}</b> — ulangi: ${weak(p.fin.jenisTes,p.fin.jawaban).join(", ")||"semua"}</p>`).join("")||"<p>–</p>"}</div></section>`,
- riwayat:()=>`<section class="card"><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Tes</th><th>Skor</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>
- ${rs.length?rs.map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${TESTS[r.jenisTes].nama}</td><td class="num ${cellCls(r.skor)}">${r.skor}</td><td>${fmtDate(r.tanggal)}</td><td><button class="small danger" data-dr="${r.id}">Izinkan ulang</button></td></tr>`).join(""):`<tr><td colspan="6" class="mute">Belum ada data.</td></tr>`}</tbody></table></div></section>`,
- set:()=>`<section class="card"><h2>Pengaturan</h2><div class="row"><button class="pri" id="xl">⬇ Excel</button><button id="csv">⬇ CSV</button><button id="pinb">🔑 Ganti PIN</button><button class="danger" id="rst">🗑 Reset</button></div></section>`};
- app.innerHTML=`<section class="card hero"><h1>Dasbor Guru</h1><p class="mute" style="margin:0">Data perangkat ini (localStorage).</p><button id="goObs" style="margin-top:12px">📋 Isi Lembar Observasi</button></section>
- <section class="card"><div style="max-width:340px"><label>Kelas</label><select id="fk"><option value="">Semua kelas</option>${kelasList.map(k=>`<option ${S.tf.kelas===k?"selected":""}>${esc(k)}</option>`).join("")}</select></div></section>
- <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" class="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
+ ringkasan:()=>`<section class="card"><h2>Ringkasan Data</h2><p>Total data hasil tes: <b>${DB.results.length}</b></p><p>Total observasi: <b>${DB.obs.length}</b></p></section>`,
+ kelompok:()=>`<section class="card"><div class="row sp"><h2 style="margin:0">👥 Kelompok Heterogen</h2><button class="pri small" id="genKlg">🔄 Generate Ulang</button></div>
+ <p class="mute">Pilih kelas untuk melihat dan membuat kelompok berdasarkan skor Pretest (snake method).</p>
+ <div style="max-width:340px;margin-bottom:12px"><label>Kelas</label><select id="fk"><option value="">— semua —</option>${kelasList.map(k=>`<option ${S.tf.kelas===k?"selected":""}>${esc(k)}</option>`).join("")}</select></div>
+ ${S.tf.kelas?gridKelompokHTML(S.tf.kelas):kelasList.map(k=>`<h3>Kelas ${esc(k)}</h3>${gridKelompokHTML(k)}`).join("<hr>")}
+ </section>`,
+ refleksi:()=>`<section class="card"><h2>📝 Refleksi Siswa</h2><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Pertemuan</th><th>Jawaban</th></tr></thead><tbody>
+ ${(()=>{const rf=DB.nilai.filter(n=>n.tipe==="refleksi").sort((a,b)=>b.tanggal.localeCompare(a.tanggal));return rf.length?rf.map(n=>`<tr><td>${esc(n.nama)}</td><td>${esc(n.kelas)}</td><td>P${n.pertemuan}</td><td style="white-space:normal">${n.jawaban.map((j,i)=>`<b>Q${i+1}:</b> ${esc(j)}<br>`).join("")}</td></tr>`).join(""):`<tr><td colspan="4" class="mute">Belum ada.</td></tr>`})()}</tbody></table></div></section>`,
+ obs:()=>`<section class="card"><h2>👁 Lembar Observasi</h2><button class="pri" id="goObs">Isi Observasi ▶</button></section>`,
+ set:()=>`<section class="card"><h2>Pengaturan</h2><div class="row"><button class="danger" id="rst">🗑 Reset Semua Data</button></div></section>`
+ };
+ app.innerHTML=`<section class="card hero"><h1>Dasbor Guru</h1><p class="mute" style="margin:0">Data tersimpan di peramban ini.</p></section>
+ <div class="tabs">${TABS.map(([k,l])=>`<button class="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
  ${PG[tab]()}`;
- $("#fk").onchange=e=>{S.tf.kelas=e.target.value;vTeacher()};$o("#bt").onchange=e=>{S.tf.bt=e.target.value;vTeacher()};$$("[data-tab]").forEach(b=>b.onclick=()=>{S.tf.tab=b.dataset.tab;vTeacher();window.scrollTo(0,0)});
- $o("#genKlg").onclick=()=>{const k=S.tf.kelas||kelasList[0];if(!k)return toast("Pilih kelas dulu.");const klg=bentukKelompokHeterogen(k);simpanKelompok(k,klg);toast("Kelompok dibuat ulang untuk "+k);vTeacher()};
- $$("[data-dr]").forEach(b=>b.onclick=()=>confirmBox("Hapus hasil ini agar siswa bisa mengulang?","Ya",()=>{const d=dbLoad();d.results=d.results.filter(r=>r.id!==b.dataset.dr);dbSave(d);vTeacher()},true));
- $o("#xl").onclick=exportXlsx;$o("#csv").onclick=()=>exportCsv(rs);$o("#goObs").onclick=()=>{S.ob=null;go("obs")};
- $o("#rst").onclick=()=>confirmBox("Hapus SEMUA data?","Ya, hapus",()=>{const d=dbLoad();d.results=[];d.nilai=[];d.obs=[];d.kelompok=[];dbSave(d);vTeacher()},true);
- $o("#pinb").onclick=()=>modal(`<h2>Ganti PIN</h2><label>PIN baru (6 digit)</label><input id="np" type="password" maxlength="6"><p class="err" id="ne"></p><div class="row"><button class="pri" id="sv">Simpan</button><button id="bt">Batal</button></div>`,(m,c)=>{$("#bt",m).onclick=c;$("#sv",m).onclick=()=>{const v=$("#np",m).value;if(!/^\d{6}$/.test(v)){$("#ne",m).textContent="PIN harus 6 digit.";return}const d=dbLoad();d.pin=v;dbSave(d);c();toast("PIN diganti.")}})}
+ $$("[data-tab]").forEach(b=>b.onclick=()=>{S.tf.tab=b.dataset.tab;vTeacher()});
+ $o("#fk")&&($o("#fk").onchange=e=>{S.tf.kelas=e.target.value;vTeacher()});
+ $o("#genKlg")&&($o("#genKlg").onclick=()=>{const k=S.tf.kelas||kelasList[0];if(!k)return toast("Pilih kelas dulu.");const klg=bentukKelompokHeterogen(k);simpanKelompok(k,klg);toast("Kelompok "+k+" dibuat ulang.");vTeacher()});
+ $o("#goObs")&&($o("#goObs").onclick=()=>{S.ob=null;go("obs")});
+ $o("#rst")&&($o("#rst").onclick=()=>confirmBox("Hapus SEMUA data?","Ya, hapus",()=>{const d=dbLoad();d.results=[];d.nilai=[];d.obs=[];d.kelompok=[];dbSave(d);vTeacher()},true));
+}
 
-/* ===================== OBS ===================== */
-function newObs(kelas,pt,n){return{kelas:kelas||"",pt:pt||1,kelompokId:"",kel:"",ang:[],skor:Array(OBS_A.length).fill(0),ov:{},cat:"",edit:null}}
+// ================= OBS =================
+function newObs(kelas,pt){return{kelas:kelas||"",pt:pt||1,kelompokId:"",kel:"",ang:[],skor:Array(OBS_A.length).fill(0),ov:{},cat:"",edit:null}}
 function vObs(){if(!S.tf.pin){go("login");return}
  const DB=dbLoad();if(!S.ob)S.ob=newObs();const o=S.ob;
- const kelasList=[...new Set(DB.results.concat(DB.nilai).map(r=>r.kelas).concat(DB.obs.map(x=>x.kelas)).concat(DB.kelompok.map(k=>k.kelas)))].filter(Boolean).sort();
+ const kelasList=[...new Set(DB.results.map(r=>r.kelas).concat(DB.kelompok.map(k=>k.kelas)))].filter(Boolean).sort();
  const klgList=daftarKelompok(o.kelas);
- const saved=DB.obs.filter(x=>!o.kelas||x.kelas===o.kelas).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
- const seg=(attrs,vals,cur,lbl)=>`<div class="seg" role="radiogroup" aria-label="${esc(lbl)}">${vals.map(v=>`<button type="button" class="segb" role="radio" aria-checked="${cur===v}" ${attrs} data-v="${v}" style="min-width:${v===0?64:46}px;padding:4px 10px">${v===0?"Ikut":v}</button>`).join("")}</div>`;
- app.innerHTML=`<section class="card hero"><div class="row sp"><h1 style="margin:0">Lembar Observasi</h1><button class="small" id="ob_back">← Dasbor</button></div><p class="mute" style="margin:8px 0 0">Pilih kelompok heterogen → anggota otomatis terisi.</p></section>
- <section class="card"><h2>1. Kelompok</h2><div class="grid g2"><div><label for="ob_k">Kelas</label><select id="ob_k"><option value="">— pilih kelas —</option>${kelasList.map(k=>`<option ${o.kelas===k?"selected":""}>${esc(k)}</option>`).join("")}</select></div>
- <div><label>Pertemuan</label><div class="seg" role="radiogroup">${[1,2].map(v=>`<button type="button" class="segb" role="radio" aria-checked="${o.pt===v}" data-pt="${v}">Pertemuan ${v}</button>`).join("")}</div></div></div>
- <label for="ob_klg">Pilih kelompok heterogen</label>
+ const seg=(attrs,vals,cur,lbl)=>`<div class="seg">${vals.map(v=>`<button type="button" class="segb" aria-checked="${cur===v}" ${attrs} data-v="${v}">${v===0?"Ikut":v}</button>`).join("")}</div>`;
+ app.innerHTML=`<section class="card hero"><div class="row sp"><h1 style="margin:0">Lembar Observasi</h1><button class="small" id="ob_back">← Dasbor</button></div></section>
+ <section class="card"><h2>1. Pilih Kelompok</h2><div class="grid g2"><div><label>Kelas</label><select id="ob_k"><option value="">— pilih —</option>${kelasList.map(k=>`<option ${o.kelas===k?"selected":""}>${esc(k)}</option>`).join("")}</select></div>
+ <div><label>Pertemuan</label><div class="seg">${[1,2].map(v=>`<button type="button" class="segb" aria-checked="${o.pt===v}" data-pt="${v}">Pertemuan ${v}</button>`).join("")}</div></div></div>
+ <label>Pilih kelompok heterogen</label>
  <select id="ob_klg"><option value="">— pilih kelompok —</option>${klgList.map((k,i)=>`<option value="${i}" ${o.kelompokId===String(i)?"selected":""}>${esc(k.nama)} (${k.anggota.map(a=>a.nama).join(", ")})</option>`).join("")}</select>
- <p class="mute" style="margin:8px 0 0">${o.kelompokId!==""?`✔ Anggota terisi otomatis: <b>${o.ang.map(a=>esc(a.nama)).join(", ")}</b>`:`Belum ada kelompok heterogen untuk ${esc(o.kelas||"kelas ini")}. Pastikan siswa sudah Pretest & guru sudah generate kelompok.`}</p>
- </section>
- <section class="card"><h2>2. Penilaian kelompok</h2>${OBS_A.map(([a,ind],i)=>`<div class="fs2" style="padding:8px 0;border-bottom:1.5px solid var(--line)"><div style="flex:1;min-width:200px"><b>${a}</b><br><span class="mute" style="font-size:.9rem">${ind}</span></div>${seg(`data-oa="${i}"`,[1,2,3,4],o.skor[i],a)}</div>`).join("")}</section>
- <section class="card"><h2>3. Koreksi per murid <small class="mute" style="font-weight:400">(opsional)</small></h2><p class="mute">Pilih "Ikut" bila skor murid sama dengan kelompok.</p>
- ${o.ang.length?o.ang.map((a,ai)=>{const ov=o.ov[pkey(a)]||[];const n=ov.filter(x=>x>0).length;return`<details style="margin:6px 0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px" ${n?"open":""}><summary style="cursor:pointer;font-weight:600">${esc(a.nama)} ${n?`<span class="tag">${n} dikoreksi</span>`:""}</summary>${OBS_A.map(([t],i)=>`<div class="fs2"><span>${t}</span>${seg(`data-ov="${ai}" data-oi="${i}"`,[0,1,2,3,4],ov[i]||0,t+" "+a.nama)}</div>`).join("")}</details>`}).join(""):`<p class="mute">Pilih kelompok dulu.</p>`}</section>
- <section class="card"><h2>4. Catatan guru</h2><textarea id="ob_c" rows="3" placeholder="Opsional">${esc(o.cat)}</textarea><p class="err" id="ob_e"></p>
- <div class="row"><button class="pri" id="ob_s" style="min-height:50px;flex:1">${o.edit?"Perbarui":"Simpan"} ✔</button>${o.edit?`<button id="ob_x">Batal edit</button>`:""}</div></section>
- <section class="card"><h2>Observasi tersimpan</h2>${saved.length?saved.map(x=>`<div class="tl ok" style="border-color:var(--line)"><div class="row sp"><b>P${x.pertemuan} · ${esc(x.kelompok)}</b><span class="tag">rata ${r2(m5(x.skor))}</span></div><p style="margin:4px 0">${x.anggota.map(a=>esc(a.nama)).join(", ")}</p>${x.catatan?`<p>📝 ${esc(x.catatan)}</p>`:""}<div class="row"><button class="small" data-ed="${x.id}">Edit</button><button class="small danger" data-del="${x.id}">Hapus</button></div></div>`).join(""):`<p class="mute">Belum ada.</p>`}</section>`;
+ <p class="mute" style="margin:8px 0 0">${o.kelompokId!==""?`✔ Anggota terisi: <b>${o.ang.map(a=>esc(a.nama)).join(", ")}</b>`:`Pilih kelas dan kelompok.`}</p></section>
+ <section class="card"><h2>2. Penilaian Kelompok</h2>${OBS_A.map(([a,ind],i)=>`<div class="fs2" style="padding:8px 0;border-bottom:1.5px solid var(--line)"><div style="flex:1"><b>${a}</b><br><span class="mute" style="font-size:.9rem">${ind}</span></div>${seg(`data-oa="${i}"`,[1,2,3,4],o.skor[i],a)}</div>`).join("")}</section>
+ <section class="card"><h2>3. Koreksi per Murid <small class="mute">(opsional)</small></h2>
+ ${o.ang.length?o.ang.map((a,ai)=>{const ov=o.ov[pkey(a)]||[];const n=ov.filter(x=>x>0).length;return`<details style="margin:6px 0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px" ${n?"open":""}><summary style="cursor:pointer;font-weight:600">${esc(a.nama)} ${n?`<span class="tag">${n} dikoreksi</span>`:""}</summary>${OBS_A.map(([t],i)=>`<div class="fs2"><span>${t}</span>${seg(`data-ov="${ai}" data-oi="${i}"`,[0,1,2,3,4],ov[i]||0,t)}</div>`).join("")}</details>`}).join(""):`<p class="mute">Pilih kelompok dulu.</p>`}</section>
+ <section class="card"><h2>4. Catatan</h2><textarea id="ob_c" rows="3">${esc(o.cat)}</textarea><p class="err" id="ob_e"></p>
+ <div class="row"><button class="pri" id="ob_s" style="flex:1;min-height:50px">Simpan Observasi ✔</button></div></section>`;
  const keep=fn=>{const y=window.scrollY;fn();vObs();window.scrollTo(0,y)};
  $("#ob_back").onclick=()=>go("teacher");
  $("#ob_k").onchange=e=>keep(()=>{if(e.target.value!==o.kelas){o.kelas=e.target.value;o.kelompokId="";o.ang=[];o.ov={}}});
- $$("[data-pt]").forEach(b=>b.onclick=()=>{o.pt=+b.dataset.pt;$$("[data-pt]").forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
- const ksel=$("#ob_klg");if(ksel)ksel.onchange=e=>keep(()=>{const i=e.target.value;o.kelompokId=i;if(i===""){o.ang=[];o.kel=""}else{const klg=klgList[+i];o.kel=klg.nama;o.ang=klg.anggota.map(a=>({nama:a.nama,kelas:a.kelas}))}});
+ $$("[data-pt]").forEach(b=>b.onclick=()=>{o.pt=+b.dataset.pt;vObs()});
+ $o("#ob_klg")&&($o("#ob_klg").onchange=e=>keep(()=>{const i=e.target.value;o.kelompokId=i;if(i===""){o.ang=[];o.kel=""}else{const klg=klgList[+i];o.kel=klg.nama;o.ang=klg.anggota.map(a=>({nama:a.nama,kelas:a.kelas}))}}));
  $("#ob_c").oninput=e=>o.cat=e.target.value;
  $$("[data-oa]").forEach(b=>b.onclick=()=>{o.skor[+b.dataset.oa]=+b.dataset.v;$$(`[data-oa="${b.dataset.oa}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
  $$("[data-ov]").forEach(b=>b.onclick=()=>{const a=o.ang[+b.dataset.ov],k=pkey(a);o.ov[k]=o.ov[k]||Array(OBS_A.length).fill(0);o.ov[k][+b.dataset.oi]=+b.dataset.v;$$(`[data-ov="${b.dataset.ov}"][data-oi="${b.dataset.oi}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
- $$("[data-ed]").forEach(b=>b.onclick=()=>{const x=DB.obs.find(y=>y.id===b.dataset.ed);S.ob={kelas:x.kelas,pt:x.pertemuan,kelompokId:"",kel:x.kelompok,ang:x.anggota.map(a=>({...a})),skor:x.skor.slice(),ov:JSON.parse(JSON.stringify(x.ov||{})),cat:x.catatan||"",edit:x.id};vObs();window.scrollTo(0,0)});
- $$("[data-del]").forEach(b=>b.onclick=()=>confirmBox("Hapus observasi ini?","Ya",()=>{const d=dbLoad();d.obs=d.obs.filter(y=>y.id!==b.dataset.del);dbSave(d);if(o.edit===b.dataset.del)S.ob=newObs(o.kelas,o.pt);vObs()},true));
- const xb=$("#ob_x");if(xb)xb.onclick=()=>{S.ob=newObs(o.kelas,o.pt,saved.length+1);vObs()};
  $("#ob_s").onclick=()=>{const er=m=>{$("#ob_e").textContent=m};
   if(!o.kelas)return er("Pilih kelas.");if(!o.kel.trim())return er("Pilih kelompok.");if(!o.ang.length)return er("Pilih kelompok dulu.");
   if(o.skor.some(x=>x===0))return er("Beri skor 1–4 kelima aspek.");
-  const d=dbLoad();const rec={id:o.edit||Date.now().toString(36)+Math.random().toString(36).slice(2,6),kelas:o.kelas,pertemuan:o.pt,kelompok:o.kel.trim(),anggota:o.ang.map(a=>({nama:a.nama,kelas:a.kelas})),skor:o.skor.slice(),ov:Object.fromEntries(Object.entries(o.ov).filter(([k,v])=>o.ang.some(a=>pkey(a)===k)&&v.some(x=>x>0))),catatan:o.cat.trim(),tanggal:new Date().toISOString()};
+  const d=dbLoad();const rec={id:o.edit||Date.now().toString(36),kelas:o.kelas,pertemuan:o.pt,kelompok:o.kel.trim(),anggota:o.ang.map(a=>({nama:a.nama,kelas:a.kelas})),skor:o.skor.slice(),ov:Object.fromEntries(Object.entries(o.ov).filter(([k,v])=>o.ang.some(a=>pkey(a)===k)&&v.some(x=>x>0))),catatan:o.cat.trim(),tanggal:new Date().toISOString()};
   d.obs=d.obs.filter(y=>y.id!==rec.id);d.obs.push(rec);dbSave(d);
-  S.ob=newObs(o.kelas,o.pt,saved.length+2);vObs();toast("Tersimpan: "+rec.kelompok)}}
-function obsHtml(pp,OB){const rows=pp.filter(p=>p.ob.length);
- const cell=v=>v===null?`<td class="num mute">–</td>`:`<td class="num ${sjCls(v)}">${v}</td>`;
- return`<section class="card"><h2>👁 Observasi</h2><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>P1</th><th>P2</th>${OBS_A.map(([t])=>`<th>${t}</th>`).join("")}<th>Rata</th></tr></thead><tbody>
- ${rows.length?rows.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${cell(p.obP[0])}${cell(p.obP[1])}${p.obK.map(cell).join("")}${cell(p.obAvg)}</tr>`).join(""):`<tr><td colspan="${OBS_A.length+5}" class="mute">Belum ada observasi.</td></tr>`}</tbody></table></div></section>`}
-
-/* ===================== NILAI DIRI & SEJAWAT ===================== */
-function newPeer(){return{nama:"",kelas:S.kelas,s:[0,0,0,0],baik:"",saran:""}}
-function vNilai(){if(!S.nv)S.nv={self:Array(SELF_Q.length).fill(-1),peers:[newPeer()]};const nv=S.nv;
- const DBx=dbLoad(),me=pkey({nama:S.nama,kelas:S.kelas});
- const known=[...new Map(DBx.results.concat(DBx.nilai).filter(r=>nk(r.kelas)===nk(S.kelas)&&pkey(r)!==me).map(r=>[nk(r.nama),r.nama])).values()];
- app.innerHTML=`<section class="card hero"><h1>Penilaian Diri & Sejawat</h1><p class="mute">${esc(S.nama)} · ${esc(S.kelas)}</p></section>
- <section class="card"><h2>1. Penilaian Diri</h2>
- ${SELF_Q.map((q,i)=>`<fieldset class="fs"><legend>${i+1}. ${esc(q)}</legend><div class="seg">${[2,1,0].map(v=>`<button type="button" class="segb" role="radio" aria-checked="${nv.self[i]===v}" data-si="${i}" data-v="${v}">${SELF_LBL[v]}</button>`).join("")}</div></fieldset>`).join("")}</section>
- <section class="card"><h2>2. Penilaian Teman Sejawat</h2>
- <datalist id="dl">${known.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
- ${nv.peers.map((p,pi)=>`<div class="peer"><b>Teman ${pi+1}</b>
- <div class="grid g2"><div><label>Nama</label><input list="dl" data-pi="${pi}" data-f="nama" value="${esc(p.nama)}"></div><div><label>Kelas</label><input data-pi="${pi}" data-f="kelas" value="${esc(p.kelas)}"></div></div>
- ${PEER_K.map((k,ki)=>`<div class="fs2"><span>${k}</span><div class="seg">${[1,2,3,4].map(v=>`<button type="button" class="segb" role="radio" aria-checked="${p.s[ki]===v}" data-pi="${pi}" data-ki="${ki}" data-v="${v}" style="min-width:48px">${v}</button>`).join("")}</div></div>`).join("")}
- <label>Sudah baik</label><textarea rows="2" data-pi="${pi}" data-f="baik">${esc(p.baik)}</textarea>
- <label>Bisa ditingkatkan</label><textarea rows="2" data-pi="${pi}" data-f="saran">${esc(p.saran)}</textarea></div>`).join("")}
- <button type="button" id="addp">＋ Tambah teman</button></section>
- <p class="err" id="nerr"></p><div class="row"><button class="pri" id="kirim" style="flex:1;min-height:50px">Kirim ✔</button><button id="bk">Kembali</button></div>`;
- $$("[data-si]").forEach(b=>b.onclick=()=>{nv.self[+b.dataset.si]=+b.dataset.v;$$(`[data-si="${b.dataset.si}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
- $$("[data-ki]").forEach(b=>b.onclick=()=>{nv.peers[+b.dataset.pi].s[+b.dataset.ki]=+b.dataset.v;$$(`[data-pi="${b.dataset.pi}"][data-ki="${b.dataset.ki}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
- $$("[data-f]").forEach(el=>el.oninput=()=>{nv.peers[+el.dataset.pi][el.dataset.f]=el.value});
- $("#addp").onclick=()=>{nv.peers.push(newPeer());vNilai()};
- $("#bk").onclick=()=>go("home");
- $("#kirim").onclick=()=>{const er=m=>{$("#nerr").textContent=m};
-  const ans=nv.self.filter(x=>x>=0).length;
-  const peers=nv.peers.filter(p=>p.nama.trim()||p.s.some(x=>x>0));
-  if(ans>0&&ans<SELF_Q.length)return er("Penilaian diri belum lengkap.");
-  for(const p of peers){if(!p.nama.trim())return er("Nama teman wajib.");if(pkey(p)===me)return er("Tidak bisa menilai diri sendiri.");if(p.s.some(x=>x===0))return er("Beri skor 1–4 keempat aspek.");if(!p.baik.trim()||!p.saran.trim())return er("Tulis 'sudah baik' & 'bisa ditingkatkan'.")}
-  if(!ans&&!peers.length)return er("Isi minimal satu penilaian.");
-  const d=dbLoad(),now=new Date().toISOString(),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  if(ans===SELF_Q.length)d.nilai.push({id:id(),tipe:"diri",nama:S.nama,kelas:S.kelas,jawaban:nv.self.slice(),tanggal:now});
-  peers.forEach(p=>{d.nilai=d.nilai.filter(n=>!(n.tipe==="sejawat"&&nk(n.nama)===nk(p.nama)&&nk(n.penilai)===nk(S.nama)));
-   d.nilai.push({id:id(),tipe:"sejawat",nama:p.nama.trim(),kelas:p.kelas.trim().toUpperCase(),penilai:S.nama,penilaiKelas:S.kelas,skor:p.s.slice(),baik:p.baik.trim(),saran:p.saran.trim(),tanggal:now})});
-  dbSave(d);S.nvDone={diri:ans===SELF_Q.length,pct:Math.round(nv.self.reduce((x,y)=>x+y,0)/(2*SELF_Q.length)*100),peers:peers.map(p=>p.nama)};S.nv=null;go("nilaiDone")}}
-function vNilaiDone(){const r=S.nvDone||{peers:[]};
- app.innerHTML=`<section class="card" style="text-align:center"><h1>Terima kasih! 🎉</h1>${r.diri?`<p>✔ Diri tercatat (${r.pct}%).</p>`:""}${r.peers.length?`<p>✔ Sejawat: ${r.peers.map(esc).join(", ")}</p>`:""}
- <button class="pri" id="hm" style="margin-top:12px">Beranda</button></section>`;$("#hm").onclick=()=>go("home")}
-function nilaiHtml(pp,NL){const hs=pp.filter(p=>p.diri.length||p.sj.length);
- return`<section class="card"><h2>🤝 Penilaian Diri & Sejawat</h2>
- <h3>Penilaian Diri</h3><div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th>${SELF_Q.map((_,i)=>`<th>D${i+1}</th>`).join("")}<th>%</th></tr></thead><tbody>
- ${pp.filter(p=>p.dr).map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${p.dr.jawaban.map(v=>`<td class="num">${SELF_LBL[v]}</td>`).join("")}<td class="num">${p.drPct}%</td></tr>`).join("")||`<tr><td colspan="${SELF_Q.length+3}" class="mute">Belum ada.</td></tr>`}</tbody></table></div>
- <h3 style="margin-top:16px">Penilaian Sejawat</h3><div class="sheet"><table><thead><tr><th>Dinilai</th><th>Penilai</th>${PEER_K.map(k=>`<th>${k}</th>`).join("")}<th>Baik</th><th>Saran</th></tr></thead><tbody>
- ${NL.filter(n=>n.tipe==="sejawat").map(n=>`<tr><td>${esc(n.nama)}</td><td>${esc(n.penilai)}</td>${n.skor.map(s=>`<td class="num">${s}</td>`).join("")}<td>${esc(n.baik)}</td><td>${esc(n.saran)}</td></tr>`).join("")||`<tr><td colspan="${PEER_K.length+4}" class="mute">Belum ada.</td></tr>`}</tbody></table></div></section>`}
-
-/* ===================== EKSPOR ===================== */
-async function saveFile(name,data){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove();return"link"}catch(e){return"fail"}}
-async function exportXlsx(){
- const DB=dbLoad(),pp=people(DB.results,DB.nilai,DB.obs),ks=["2.1","2.2","2.3","2.4"];
- const S2={};
- S2["Rekap"]=[["Nama","Kelas","Pretest","Posttest","Selisih","N-Gain","Kategori N-Gain","Penilaian diri (%)","Sejawat (1-4)","Observasi (1-4)","Status","Jumlah pengerjaan"]].concat(pp.map(p=>[p.nama,p.kelas,p.pre?p.pre.skor:"",p.post?p.post.skor:"",p.pre&&p.post?p.post.skor-p.pre.skor:"",typeof p.g==="number"?p.g:"",typeof p.g==="number"?ngLabel(p.g):"",p.drPct!==null?p.drPct:"",p.sjAvg!==null?p.sjAvg:"",p.obAvg!==null?p.obAvg:"",p.fin?p.fin.kategori:"",p.all.length]));
- S2["IKTP Posttest"]=[["Nama","Kelas",...ks.map(k=>"IKTP "+k+" (%)"),"Jumlah tercapai"]].concat(pp.filter(p=>p.post).map(p=>{const st=iktpStatsP(p);return[p.nama,p.kelas,...ks.map(k=>st[k]?st[k].pct:""),ks.filter(k=>st[k]&&st[k].ok).length]}));
- S2["Kelompok"]=[["Kelas","Nama Kelompok","Anggota","Skor Pretest"]].concat((DB.kelompok||[]).flatMap(k=>k.kelompok.map(g=>[k.kelas,g.nama,g.anggota.map(a=>a.nama).join(", "),g.anggota.map(a=>a.skor).join(", ")])));
- S2["Refleksi"]=[["Nama","Kelas","Pertemuan","Jawaban","Tanggal"]].concat(DB.nilai.filter(n=>n.tipe==="refleksi").map(n=>[n.nama,n.kelas,"P"+n.pertemuan,n.jawaban.join(" | "),n.tanggal]));
- S2["Riwayat"]=[["ID","Nama","Kelas","Tes","Skor","Kategori","Tanggal","Jawaban"]].concat(DB.results.map(r=>[r.id,r.nama,r.kelas,TESTS[r.jenisTes].nama,r.skor,r.kategori,r.tanggal,r.jawaban.map(a=>a<0?"-":LET[a]).join("")]));
- S2["Diri"]=[["Nama","Kelas",...SELF_Q.map((_,i)=>"D"+(i+1)),"%"]].concat(pp.filter(p=>p.dr).map(p=>[p.nama,p.kelas,...p.dr.jawaban.map(v=>SELF_LBL[v]),p.drPct]));
- S2["Sejawat"]=[["Dinilai","Kelas","Penilai",...PEER_K,"Baik","Saran","Tanggal"]].concat(DB.nilai.filter(n=>n.tipe==="sejawat").map(n=>[n.nama,n.kelas,n.penilai,...n.skor,n.baik,n.saran,n.tanggal]));
- S2["Observasi"]=[["Nama","Kelas","Pertemuan","Kelompok",...OBS_A.map(a=>a[0]),"Rata","Catatan"]].concat([].concat(...DB.obs.map(o=>o.anggota.map(a=>{const s=effObs(o,a);return[a.nama,a.kelas,o.pertemuan,o.kelompok,...s,r2(m5(s)),o.catatan||""]}))));
- const tgl=new Date().toISOString().slice(0,10);let res;
- try{if(!window.XLSX)throw new Error("noxlsx");const wb=XLSX.utils.book_new();Object.entries(S2).forEach(([n,aoa])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),n.slice(0,31)));res=await saveFile("rekap_induksi_"+tgl+".xlsx",XLSX.write(wb,{bookType:"xlsx",type:"array"}))}catch(e){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';res=await saveFile("rekap_induksi_"+tgl+".csv","﻿"+S2["Rekap"].map(r=>r.map(q).join(",")).join("\n"))}
- toast(res==="link"?"Rekap diunduh.":"Unduhan gagal.")}
-function effObs(o,a){const ov=(o.ov||{})[pkey(a)]||[];return o.skor.map((s,i)=>ov[i]>0?ov[i]:s)}
-function exportCsv(rs){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
- const head=["id","nama","kelas","jenisTes","skor","kategori","tanggal"];
- const text=[head.join(",")].concat(rs.map(r=>[r.id,r.nama,r.kelas,TESTS[r.jenisTes].nama,r.skor,r.kategori,r.tanggal].map(q).join(","))).join("\n");
- modal(`<h2>Ekspor CSV</h2><textarea id="ct" rows="8" readonly style="font-family:monospace;font-size:.8rem">${esc(text)}</textarea><div class="row"><button class="pri" id="cp">Salin</button><button id="dl">Unduh</button><button id="cl">Tutup</button></div>`,(m,c)=>{$("#cl",m).onclick=c;$("#cp",m).onclick=()=>{const t=$("#ct",m);t.select();try{document.execCommand("copy")}catch(e){}toast("Tersalin.")};$("#dl",m).onclick=async()=>{const r=await saveFile("hasil_induksi.csv","\ufeff"+text);toast(r==="link"?"File diunduh.":"Unduhan gagal.")}})}
-
-/* ===================== START ===================== */
-applyPref();
-if(TTS)speechSynthesis.onvoiceschanged=()=>{};
+  S.ob=newObs(o.kelas,o.pt);vObs();toast("Observasi tersimpan.")};
+}
+// START
 go("home");
 </script>
 </body>
