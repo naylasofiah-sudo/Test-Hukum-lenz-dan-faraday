@@ -106,7 +106,7 @@ header.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:10px 16px;bac
 </div>
 </div>
 <script>
-// SOAL DIGABUNG: 1 PRE-TEST & 1 POST-TEST (Mencakup Pertemuan 1 & 2)
+// SOAL DIGABUNG: 1 PRE-TEST & 1 POST-TEST
 const TESTS = {
   "pre": {
     "nama": "Pre-Test (Awal)", "ic": "📝", "tipe": "pre", "desk": "Sebelum materi (Pertemuan 1).", "menit": 15,
@@ -143,14 +143,13 @@ const TESTS = {
 /* ===== util & storage ===== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY="kuisIEM_v2", PREF="kuisIEM_pref";
+const KEY="kuisIEM_v3", PREF="kuisIEM_pref";
 let mem={results:[],nilai:[],obs:[],pin:"123456"};
 function dbLoad(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);return{results:(d.results||[]).filter(x=>TESTS[x.jenisTes]),nilai:d.nilai||[],obs:d.obs||[],pin:d.pin||"123456"}}}catch(e){}return mem}
 function dbSave(d){mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 const kat=s=>s>=80?"Siap":s>=60?"Cukup":"Perlu Bimbingan";
 const katCls=k=>k==="Siap"?"p-ok":k==="Cukup"?"p-mid":"p-bad";
 const katIc=k=>k==="Siap"?"🟢":k==="Cukup"?"🟡":"🔴";
-const fmtDate=t=>new Date(t).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const LET=["A","B","C","D"];
 const nk=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const pkey=r=>nk(r.nama)+"|"+nk(r.kelas);
@@ -197,6 +196,7 @@ function draftPut(){const o=draftLoad();o[dkey(S.tes)]={end:S.run.end,ans:S.run.
 function draftDel(){const o=draftLoad();delete o[dkey(S.tes)];draftSave(o)}
 function leftSec(){return Math.max(0,Math.ceil((S.run.end-Date.now())/1000))}
 function startTick(){clearInterval(S.tick);S.tick=setInterval(()=>{const l=leftSec();const el=$("#tm");if(el){el.textContent=mmss(l);el.classList.toggle("low",l<60)}if(l<=0){clearInterval(S.tick);finish(true)}},1000)}
+
 function vHome(){
  app.innerHTML=`<section class="card hero"><h1>Halo! Mau mengerjakan apa hari ini? 🚀</h1>
  <p class="mute" style="margin:0">Induksi Elektromagnetik (Hukum Faraday &amp; Hukum Lenz). Tersedia pembacaan soal dengan suara 🔊.</p></section>
@@ -289,42 +289,14 @@ function finish(auto){const r=S.run,un=r.ans.filter(x=>x<0).length;
  if(auto){document.querySelector(".modal")&&$(".modal").remove();go2();return}
  if(un>0)confirmBox(`Masih ada <b>${un}</b> soal belum dijawab. Tetap selesaikan?`,"Ya, selesai",go2);else go2()}
 
-/* ===== IKTP ===== */
-const IKTP={"2.1":{t:"Menjelaskan konsep fluks magnetik dan perubahan fluks magnetik pada kumparan.",f:"Ulangi konsep fluks: Φ = B·A·cos θ. Pahami pengaruh kuat medan, luas bidang, dan sudut terhadap fluks."},
-"2.2":{t:"Membuktikan Hukum Faraday dan menjelaskan hubungan laju perubahan fluks dan jumlah lilitan terhadap GGL induksi.",f:"Ulangi hasil percobaan Faraday: GGL induksi sebanding dengan jumlah lilitan dan laju perubahan fluks (ε = −N ΔΦ/Δt)."},
-"2.3":{t:"Menjelaskan Hukum Lenz dan menentukan arah arus induksi berdasarkan perubahan fluks magnetik.",f:"Latih menentukan arah arus induksi: fluks bertambah dilawan, fluks berkurang dipertahankan. Cek kembali tabel pengamatan percobaan Lenz."},
-"2.4":{t:"Menganalisis pengaruh jumlah lilitan, luas penampang, dan laju perubahan medan magnet terhadap GGL induksi serta menyelesaikan soal kontekstual.",f:"Latih soal hitungan GGL dan soal kontekstual (generator PLTA, rem regeneratif). Tulis diketahui, ditanya, dan penyelesaian secara runtut."}};
-const IKTP_MIN=0.6;
-function iktpStats(tk,ans){const o={};TESTS[tk].Q.forEach((q,i)=>{if(!q.k)return;o[q.k]=o[q.k]||{b:0,n:0};o[q.k].n++;if(ans[i]===q.a)o[q.k].b++});Object.values(o).forEach(v=>{v.pct=Math.round(v.b/v.n*100);v.ok=v.b/v.n>=IKTP_MIN});return o}
-function iktpStatsP(p){const o={};(p.post?p.post.recs:[]).forEach(r=>{Object.entries(iktpStats(r.jenisTes,r.jawaban)).forEach(([k,v])=>{o[k]=o[k]||{b:0,n:0};o[k].b+=v.b;o[k].n+=v.n})});Object.values(o).forEach(v=>{v.pct=Math.round(v.b/v.n*100);v.ok=v.b/v.n>=IKTP_MIN});return o}
-function iktpCard(rec){const st=iktpStats(rec.jenisTes,rec.jawaban),ks=Object.keys(st).sort(),post=TESTS[rec.jenisTes].tipe==="post";
- const okN=ks.filter(k=>st[k].ok).length;
- const mine=dbLoad().results.filter(r=>pkey(r)===pkey(rec)),pre=latest(mine,"pre"),pst=pre&&post?iktpStats(pre.jenisTes,pre.jawaban):null;
- const msg=post?(okN===ks.length?"Selamat! Semua IKTP sudah tercapai.":`Sudah tercapai ${okN} dari ${ks.length} IKTP. Fokuslah memperbaiki IKTP yang belum tercapai di bawah ini.`):"Ini pemetaan awal. IKTP yang belum tercapai akan kamu pelajari pada kegiatan pembelajaran.";
- return`<section class="card"><h2>Ketercapaian IKTP</h2><p class="mute">IKTP dinyatakan tercapai bila minimal ${IKTP_MIN*100}% soal pada IKTP tersebut dijawab benar.</p><p><b>${msg}</b></p>
- ${ks.map(k=>{const v=st[k];return`<div style="margin:10px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"><div class="row sp"><b>IKTP ${k}</b><span class="pill ${v.ok?"p-ok":"p-bad"}">${v.ok?"✔ Sudah tercapai":"✘ Belum tercapai"}</span></div>
- <p style="margin:4px 0">${esc(IKTP[k].t)}</p><div class="hbar"><div class="t"><i style="width:${v.pct}%;background:${v.ok?"var(--ok)":"var(--bad)"}"></i></div><span>${v.b}/${v.n} benar</span></div>
- ${pst&&pst[k]?`<p class="mute" style="margin:2px 0">Pretest: ${pst[k].pct}% → Posttest: ${v.pct}% (${v.pct>pst[k].pct?"naik":v.pct<pst[k].pct?"turun":"tetap"})</p>`:""}
- ${v.ok?(post?"<p style='margin:4px 0'>Umpan balik: pertahankan, dan coba bantu temanmu yang masih kesulitan.</p>":""):`<p style="margin:4px 0"><b>Umpan balik:</b> ${esc(IKTP[k].f)}</p>`}</div>`}).join("")}</section>`}
-
-function vResultPre(){const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.skor/10;
- app.innerHTML=`<section class="card" style="text-align:center"><h1>Pre-Test selesai ✔</h1><p class="mute">${esc(rec.nama)} · ${esc(rec.kelas)}</p>
- <div class="score" aria-label="Skor ${rec.skor} dari 100">${rec.skor}<span style="font-size:1.2rem" class="mute">/100</span></div><p>${benar} dari ${t.Q.length} soal benar</p>
- <span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
- <p style="margin-top:12px">Skor ini menunjukkan pemahaman awalmu, jadi tidak perlu khawatir. Kamu akan mempelajarinya di pertemuan 1 dan 2. <b>Post-Test</b> dikerjakan di akhir pertemuan: masuk lagi dengan nama dan kelas yang sama, dan kamu akan langsung masuk ke Post-Test. Pembahasan soal ditampilkan setelah Post-Test.</p>
- <div class="row" style="justify-content:center"><button id="bh">🔊 Bacakan Hasil</button><button class="pri" id="sls">Selesai</button></div></section>${iktpCard(rec)}`;
- $("#bh").onclick=()=>speak(`Pretest selesai. Skor ${rec.skor} dari 100. ${benar} soal benar dari ${t.Q.length}. Kategori ${rec.kategori}. Posttest dikerjakan di akhir pertemuan.`);
- $("#sls").onclick=()=>go("home")}
-
 function latest(rs,tk){return rs.filter(r=>r.jenisTes===tk).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0]}
 function ngain(pre,post){return pre>=100?null:Math.round((post-pre)/(100-pre)*100)/100}
 const ngLabel=g=>g===null?"–":g>=.7?"Tinggi":g>=.3?"Sedang":"Rendah";
 function progress(rec){const mine=dbLoad().results.filter(r=>pkey(r)===pkey(rec));const pre=latest(mine,"pre"),post=latest(mine,"post");
  if(!pre||!post)return"";const g=ngain(pre.skor,post.skor);
  return`<div class="gain" style="margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card));display:flex;gap:12px;align-items:center;justify-content:center"><span>📈 Perkembanganmu:</span><b>Pre-Test ${pre.skor}</b><span>→</span><b>Post-Test ${post.skor}</b><span class="pill ${post.skor>=pre.skor?"p-ok":"p-mid"}">${post.skor-pre.skor>=0?"+":""}${post.skor-pre.skor} poin${g===null?"":" · N-Gain "+g+" ("+ngLabel(g)+")"}</span></div>`}
-function indStats(tk,ans){const o={};TESTS[tk].Q.forEach((q,i)=>{o[q.i]=o[q.i]||{b:0,n:0};o[q.i].n++;if(ans[i]===q.a)o[q.i].b++});return o}
-function weak(tk,ans){const st=indStats(tk,ans);return Object.entries(st).filter(([k,v])=>v.b/v.n<.6).map(([k])=>k)}
-function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();const rec=S.rec,t=TESTS[rec.jenisTes],st=indStats(rec.jenisTes,rec.jawaban),wk=weak(rec.jenisTes,rec.jawaban),benar=rec.skor/10;
+
+function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.skor/10;
  const rek=rec.kategori==="Siap"?"Hebat! Kamu siap lanjut. Coba soal pengayaan (HOTS) atau jelaskan konsepnya ke temanmu."
   :rec.kategori==="Cukup"?"Kamu sudah cukup baik. Perkuat indikator yang masih lemah lewat latihan tambahan."
   :"Jangan khawatir! Ikuti bimbingan guru dan pelajari ulang materi di bawah ini, lalu coba lagi.";
@@ -332,7 +304,6 @@ function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();con
  <div class="score" aria-label="Skor ${rec.skor} dari 100">${rec.skor}<span style="font-size:1.2rem" class="mute">/100</span></div>
  <p>${benar} dari ${t.Q.length} soal benar (${rec.skor}%)</p><span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
  <p style="margin-top:12px">${rek}</p>${progress(rec)}<div class="row" style="justify-content:center;margin-top:12px"><button id="bh">🔊 Bacakan Hasil</button><button id="bp">🔊 Bacakan Pembahasan</button></div></section>
- ${iktpCard(rec)}<section class="card"><h2>Ketuntasan per indikator</h2>${Object.entries(st).map(([k,v])=>{const p=Math.round(v.b/v.n*100);return`<div class="hbar"><span style="width:150px">${esc(k)}</span><div class="t"><i style="width:${p}%;background:${p>=60?"var(--ok)":"var(--bad)"}"></i></div><span>${v.b}/${v.n}</span></div>`}).join("")}</section>
  <section class="card"><div class="row sp"><h2 style="margin:0">Pembahasan soal</h2><div class="row"><button class="small" id="bw">🔊 Bacakan pembahasan soal yang salah</button></div></div>
  ${t.Q.map((q,i)=>{const a=rec.jawaban[i],ok=a===q.a;const body=`<div class="expl"><b>Jawaban benar: ${LET[q.a]}. ${esc(q.o[q.a])}</b><br><b>Pembahasan:</b> ${esc(q.e)}</div><button class="small" data-pb="${i}" style="margin-top:8px">🔊 Bacakan Pembahasan</button>`;
  return`<article style="margin:14px 0;padding-bottom:12px;border-bottom:1.5px solid var(--line)"><div class="row sp"><b>Soal ${i+1}</b><span class="row"><span class="pill ${ok?"p-ok":"p-bad"}">${ok?"✔ Benar":a<0?"✘ Tidak dijawab":"✘ Salah"}</span></span></div><p style="margin:6px 0;white-space:pre-line">${esc(q.q)}</p>
@@ -345,74 +316,45 @@ function vResult(){if(TESTS[S.rec.jenisTes].tipe==="pre")return vResultPre();con
  $("#bw").onclick=()=>{const w=t.Q.map((q,i)=>i).filter(i=>rec.jawaban[i]!==t.Q[i].a);speak(w.length?w.map(i=>{const q=t.Q[i],a=rec.jawaban[i];return`Soal ${i+1}. Jawaban kamu ${a<0?"kosong":a===q.a?"benar":"salah"}. Jawaban yang benar adalah ${LET[q.a]}, ${q.o[q.a]}. Pembahasan: ${q.e}`}).join(" "):"Semua jawabanmu benar. Hebat!")};
  $("#ulang").onclick=()=>go("home")}
 
+function vResultPre(){const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.skor/10;
+ app.innerHTML=`<section class="card" style="text-align:center"><h1>Pre-Test selesai ✔</h1><p class="mute">${esc(rec.nama)} · ${esc(rec.kelas)}</p>
+ <div class="score" aria-label="Skor ${rec.skor} dari 100">${rec.skor}<span style="font-size:1.2rem" class="mute">/100</span></div><p>${benar} dari ${t.Q.length} soal benar</p>
+ <span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span>
+ <p style="margin-top:12px">Skor ini menunjukkan pemahaman awalmu, jadi tidak perlu khawatir. Kamu akan mempelajarinya di pertemuan 1 dan 2. <b>Post-Test</b> dikerjakan di akhir pertemuan: masuk lagi dengan nama dan kelas yang sama, dan kamu akan langsung masuk ke Post-Test. Pembahasan soal ditampilkan setelah Post-Test.</p>
+ <div class="row" style="justify-content:center"><button id="bh">🔊 Bacakan Hasil</button><button class="pri" id="sls">Selesai</button></div></section>`;
+ $("#bh").onclick=()=>speak(`Pretest selesai. Skor ${rec.skor} dari 100. ${benar} soal benar dari ${t.Q.length}. Kategori ${rec.kategori}. Posttest dikerjakan di akhir pertemuan.`);
+ $("#sls").onclick=()=>go("home")}
+
 /* ===== teacher ===== */
 function vLogin(){app.innerHTML=`<section class="card" style="max-width:420px;margin:20px auto"><h1>Halaman Guru 👩‍🏫</h1><p class="mute">Masukkan PIN 6 digit.</p>
- <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="pe"><p id="pe" class="err" role="alert"></p>
+ <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><p id="pe" class="err" role="alert"></p>
  <button class="pri" id="ok" style="width:100%">Masuk</button><p class="mute" style="font-size:.85rem">PIN bawaan: 123456 (dapat diganti setelah masuk).</p></section>`;
  const t=()=>{if($("#pin").value===dbLoad().pin){S.tf.pin=true;go("teacher")}else{$("#pe").textContent="PIN salah.";$("#pin").select()}};
  $("#ok").onclick=t;$("#pin").onkeydown=e=>{if(e.key==="Enter")t()}}
-function filtered(){const d=dbLoad();return d.results.filter(r=>(!S.tf.kelas||r.kelas===S.tf.kelas)&&(!S.tf.tes||r.jenisTes===S.tf.tes)).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))}
-const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:"–";
 
-function people(rs,nl,ob){nl=nl||[];ob=ob||[];const m=new Map();const get=r=>{const k=pkey(r);if(!m.has(k))m.set(k,{k,nama:r.nama,kelas:r.kelas,all:[],diri:[],sj:[],ob:[]});return m.get(k)};
- rs.forEach(r=>get(r).all.push(r));nl.forEach(n=>{const p=get(n);(n.tipe==="diri"?p.diri:p.sj).push(n)});ob.forEach(o=>o.anggota.forEach(a=>get(a).ob.push({pt:o.pertemuan,s:effObs(o,a),cat:o.catatan,kel:o.kelompok})));
- return[...m.values()].map(p=>{Object.keys(TESTS).forEach(k=>{p[k]=latest(p.all,k)});
-  const agg=a=>{a=a.filter(Boolean);return a.length?{skor:Math.round(m5(a.map(x=>x.skor))*10)/10,recs:a}:null};
-  p.pre=agg([p.pre]);p.post=agg([p.post]);
-  const lastOf=a=>a.filter(Boolean).sort((x,y)=>y.tanggal.localeCompare(x.tanggal))[0];
-  p.fin=lastOf([p.post])||lastOf([p.pre]);
-  const gl=[p.pre&&p.post?ngain(p.pre.skor,p.post.skor):null].filter(v=>typeof v==="number");
-  p.g=gl.length?r2(m5(gl)):undefined;
-  p.dr=p.diri.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0];p.drPct=p.dr?Math.round(p.dr.jawaban.reduce((x,y)=>x+y,0)/(2*SELF_Q.length)*100):null;
-  p.dr13=p.dr?Math.round(p.dr.jawaban.slice(0,3).reduce((x,y)=>x+y,0)/6*100):null;
-  p.kes=(p.dr13!==null&&p.post)?kesLabel(p.dr13-p.post.skor):null;
-  p.obP=[1,2].map(t=>{const x=p.ob.filter(y=>y.pt===t);return x.length?r2(m5(x.map(y=>m5(y.s)))):null});p.obK=OBS_A.map((_,i)=>p.ob.length?r2(m5(p.ob.map(y=>y.s[i]))):null);p.obAvg=p.ob.length?r2(m5(p.ob.map(y=>m5(y.s)))):null;
-  p.sjK=PEER_K.map((_,ki)=>p.sj.length?Math.round(p.sj.reduce((x,n)=>x+n.skor[ki],0)/p.sj.length*100)/100:null);
-  p.sjAvg=p.sj.length?Math.round(p.sjK.reduce((x,y)=>x+y,0)/PEER_K.length*100)/100:null;return p}).sort((a,b)=>(a.kelas+a.nama).localeCompare(b.kelas+b.nama))}
-const KES_T=30;
-function kesLabel(diff){return{diff,t:diff>KES_T?"Terlalu yakin":diff<-KES_T?"Kurang percaya diri":"Sesuai"}}
-const kesCls=t=>t==="Sesuai"?"p-ok":t==="Terlalu yakin"?"p-bad":"p-mid";
-const cellCls=s=>s>=80?"cell-ok":s>=60?"cell-mid":"cell-bad";
-const sc=r=>r?`<td class="num ${cellCls(r.skor)}">${r.skor}</td>`:`<td class="num mute">–</td>`;
+function vTeacher(){
+ const DB=dbLoad(),all=DB.results;
+ const pp=[...new Set(all.map(r=>pkey(r)))].map(k=>{
+   const recs=all.filter(r=>pkey(r)===k);
+   const p={nama:recs[0].nama,kelas:recs[0].kelas,all:recs};
+   p.pre=latest(recs,"pre"); p.post=latest(recs,"post");
+   p.g = (p.pre&&p.post)? ngain(p.pre.skor,p.post.skor) : null;
+   p.fin = p.post || p.pre;
+   return p;
+ }).sort((a,b)=>a.nama.localeCompare(b.nama));
 
-function vTeacher(){const DB=dbLoad(),all=DB.results,NL=DB.nilai.filter(n=>!S.tf.kelas||n.kelas===S.tf.kelas),OB=DB.obs.filter(o=>!S.tf.kelas||o.kelas===S.tf.kelas),rs=filtered(),kelasList=[...new Set(all.map(r=>r.kelas))].sort();
- const pp=people(all.filter(r=>!S.tf.kelas||r.kelas===S.tf.kelas),NL,OB);
- const av=k=>avg(pp.filter(p=>p[k]).map(p=>p[k].skor));
- const gs=pp.filter(p=>typeof p.g==="number").map(p=>p.g);
- const siap=pp.filter(p=>p.fin&&p.fin.skor>=80).length,belum=pp.filter(p=>p.fin&&p.fin.skor<80).length;
- const grp={Siap:[],Cukup:[],"Perlu Bimbingan":[]};pp.forEach(p=>p.fin&&grp[p.fin.kategori].push(p));
- const itemTk=S.tf.tes||"post";const ipp=pp.filter(p=>p[itemTk]);
- const ia=TESTS[itemTk].Q.map((q,i)=>{const n=ipp.length,salah=ipp.filter(p=>p[itemTk].jawaban[i]!==q.a).length;return{i,q,n,salah,p:n?Math.round(salah/n*100):0}});
- const top=ia.filter(o=>o.salah).sort((a,b)=>b.p-a.p).slice(0,5);
- const bars=[["pre","Pre-Test"],["post","Post-Test"]];
- app.innerHTML=`<section class="card hero"><h1>Dasbor Guru</h1><p class="mute" style="margin:0">Siswa dengan nama + kelas yang sama otomatis digabung. Nilai yang dipakai adalah pengerjaan terbaru tiap jenis tes.</p><button id="goObs" style="margin-top:12px">📋 Isi Lembar Observasi Guru</button></section>
- <section class="card"><div class="grid g2"><div><label for="fk">Kelas</label><select id="fk"><option value="">Semua kelas</option>${kelasList.map(k=>`<option ${S.tf.kelas===k?"selected":""}>${esc(k)}</option>`).join("")}</select></div>
- <div><label for="ft">Jenis tes (riwayat &amp; analisis butir)</label><select id="ft"><option value="">Semua tes (butir: Post-Test)</option>${Object.entries(TESTS).map(([k,t])=>`<option value="${k}" ${S.tf.tes===k?"selected":""}>${t.nama}</option>`).join("")}</select></div></div></section>
- <section class="grid g3" style="margin-top:12px"><div class="stat"><span class="mute">👥 Jumlah siswa</span><b>${pp.length}</b><span class="mute">${rs.length} pengerjaan</span></div>
- <div class="stat" style="--ac:var(--ok)"><span class="mute">🟢 Siap (≥80)</span><b>${siap}</b><span class="mute">dari hasil terakhir</span></div>
- <div class="stat" style="--ac:var(--bad)"><span class="mute">Belum siap (&lt;80)</span><b>${belum}</b><span class="mute">dari hasil terakhir</span></div>
- <div class="stat" style="--ac:var(--acc)"><span class="mute">📈 Rata-rata N-Gain</span><b>${gs.length?avg(gs):"–"}</b><span class="mute">${gs.length?ngLabel(avg(gs))+" · "+gs.length+" siswa pre &amp; post":"butuh pretest &amp; posttest"}</span></div></section>
- <section class="card"><h2>Rata-rata skor per tes</h2><div class="minibars" style="display:flex;align-items:flex-end;gap:14px;height:150px;padding:6px 4px 0">${bars.map(([k,n])=>{const v=av(k),c=pp.filter(p=>p[k]).length;return`<div class="b" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;--ac:var(--c-${k})"><b>${v}</b><i style="height:${v==="–"?0:v}%;width:100%;max-width:70px;border-radius:10px 10px 0 0;background:var(--ac);min-height:3px"></i><span style="font-size:.85rem;margin-top:4px;text-align:center">${n}<br><small class="mute">${c} siswa</small></span></div>`}).join("")}</div></section>
- <div class="sec">📊 Rekap per siswa <small>(spreadsheet)</small></div>
- <section class="card"><div class="sheetbar"><span class="mute">Skor terbaru tiap tes · N-Gain = (Post − Pre)/(100 − Pre)</span><div class="row"><button class="small" id="cpr">📋 Salin</button><button class="small" id="csr">⬇ CSV</button></div></div>
- <div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Pre-Test</th><th>Post-Test</th><th>Selisih</th><th>N-Gain</th><th>Kategori N-Gain</th><th>Diri (%)</th><th>Sejawat (1–4)</th><th>Kesesuaian diri vs Posttest</th><th>Observasi guru (1–4)</th><th>Status akhir</th><th>Pengerjaan</th></tr></thead><tbody>
- ${pp.length?pp.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${sc(p.pre)}${sc(p.post)}<td class="num">${p.pre&&p.post?(p.post.skor-p.pre.skor>=0?"+":"")+(p.post.skor-p.pre.skor):"–"}</td><td class="num">${typeof p.g==="number"?p.g:"–"}</td><td class="num">${typeof p.g==="number"?ngLabel(p.g):"–"}</td><td class="num ${p.drPct!==null?cellCls(p.drPct):"mute"}">${p.drPct!==null?p.drPct:"–"}</td><td class="num ${p.sjAvg!==null?sjCls(p.sjAvg):"mute"}">${p.sjAvg!==null?p.sjAvg:"–"}</td><td>${p.kes?`<span class="pill ${kesCls(p.kes.t)}">${p.kes.t}</span>`:"–"}</td><td class="num ${p.obAvg!==null?sjCls(p.obAvg):"mute"}">${p.obAvg!==null?p.obAvg:"–"}</td><td>${p.fin?`<span class="pill ${katCls(p.fin.kategori)}">${katIc(p.fin.kategori)} ${p.fin.kategori}</span>`:"–"}</td><td class="num">${p.all.length}×</td></tr>`).join(""):`<tr><td colspan="15" class="mute">Belum ada siswa yang mengerjakan.</td></tr>`}</tbody></table></div></section>
- <div class="sec">🎯 Matriks jawaban &amp; analisis butir <small>— ${TESTS[itemTk].nama}</small></div>
- <section class="card"><p class="mute">✓ benar, ✗ salah, – kosong. Baris bawah = persentase siswa yang salah tiap soal.</p>
- <div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th>${ia.map(o=>`<th class="num">${o.i+1}</th>`).join("")}<th>Skor</th></tr></thead><tbody>
- ${ipp.length?ipp.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>${p[itemTk].jawaban.map((a,i)=>{const q=TESTS[itemTk].Q[i];return a<0?`<td class="num mute">–</td>`:a===q.a?`<td class="num cell-ok">✓</td>`:`<td class="num cell-bad">✗</td>`}).join("")}<td class="num">${p[itemTk].skor}</td></tr>`).join(""):`<tr><td colspan="13" class="mute">Belum ada data untuk tes ini.</td></tr>`}</tbody>
- <tfoot><tr><td>% salah</td><td></td>${ia.map(o=>`<td class="num ${o.p>=50?"cell-bad":""}">${o.n?o.p+"%":"–"}</td>`).join("")}<td></td></tr></tfoot></table></div>
- ${top.length?`<h3 style="margin-top:14px">Soal paling banyak salah</h3><ol>${top.map(o=>`<li><b>Soal ${o.i+1}</b> — ${o.p}% salah. <span class="mute">${esc(o.q.q.split("\n")[0])}</span></li>`).join("")}</ol>`:""}</section>
- <div class="sec">🎯 Panel Tindak Lanjut <small>berdasarkan hasil terakhir tiap siswa</small></div>
- <section class="card"><div class="tl ok"><h3>🟢 Siap/Mahir (≥80) → Pengayaan</h3><p>${grp.Siap.length?grp.Siap.map(p=>esc(p.nama)+" ("+esc(p.kelas)+")").join(", "):"–"}</p><p class="mute">Beri soal HOTS, proyek mini, atau jadikan tutor sebaya.</p></div>
- <div class="tl mid"><h3>🟡 Cukup (60–79) → Latihan tambahan</h3>${grp.Cukup.length?grp.Cukup.map(p=>`<p style="margin:4px 0"><b>${esc(p.nama)}</b> (${esc(p.kelas)})</p>`).join(""):"<p>–</p>"}</div>
- <div class="tl bad"><h3>🔴 Perlu Bimbingan (&lt;60) → Remedial &amp; materi ulang</h3>${grp["Perlu Bimbingan"].length?grp["Perlu Bimbingan"].map(p=>`<p style="margin:4px 0"><b>${esc(p.nama)}</b> (${esc(p.kelas)})</p>`).join(""):"<p>–</p>"}</div></section>
- <section class="card"><h2>Pengaturan</h2><div class="row"><button id="pinb">🔑 Ganti PIN</button><button class="danger" id="rst">🗑 Reset data</button></div><p class="mute" style="font-size:.85rem">Data tersimpan di peramban ini (localStorage).</p></section>`;
- $("#fk").onchange=e=>{S.tf.kelas=e.target.value;vTeacher()};$("#ft").onchange=e=>{S.tf.tes=e.target.value;vTeacher()};
- $("#cpr").onclick=()=>{const t=v=>String(v).replace(/[\t\n\r]+/g," ");const h=["Nama","Kelas","Pre-Test","Post-Test","N-Gain","Status Akhir"].join("\t");const rows=pp.map(p=>[p.nama,p.kelas,p.pre?.skor||"",p.post?.skor||"",typeof p.g==="number"?p.g:"",p.fin?.kategori||""].map(t).join("\t"));modal("<h2>Salin</h2><textarea rows=8>"+esc(h+"\n"+rows.join("\n"))+"</textarea>")};
- $("#goObs").onclick=()=>{S.ob=null;go("obs")};
- $("#rst").onclick=()=>confirmBox("Hapus <b>semua</b> data?","Ya",()=>{const d=dbLoad();d.results=[];d.nilai=[];d.obs=[];dbSave(d);vTeacher()});
- $("#pinb").onclick=()=>modal(`<h2>Ganti PIN</h2><input id="np" type="password" maxlength="6"><button class="pri" id="sv">Simpan</button>`,(m,c)=>{$("#sv",m).onclick=()=>{const d=dbLoad();d.pin=$("#np",m).value;dbSave(d);c();toast("PIN diganti.")}})}
+ app.innerHTML=`<section class="card hero"><h1>Dasbor Guru</h1><p class="mute" style="margin:0">Data siswa tersimpan otomatis di browser ini.</p></section>
+ <section class="card"><h2>Rekap Nilai</h2>
+ <div class="sheet"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Pre-Test</th><th>Post-Test</th><th>N-Gain</th><th>Status</th></tr></thead><tbody>
+ ${pp.length?pp.map(p=>`<tr><td>${esc(p.nama)}</td><td>${esc(p.kelas)}</td>
+ <td class="num">${p.pre?p.pre.skor:"–"}</td><td class="num">${p.post?p.post.skor:"–"}</td>
+ <td class="num">${p.g!==null?p.g:"–"}</td>
+ <td>${p.fin?`<span class="pill ${katCls(p.fin.kategori)}">${p.fin.kategori}</span>`:"–"}</td></tr>`).join(""):`<tr><td colspan="6" class="mute">Belum ada data.</td></tr>`}</tbody></table></div>
+ </section>
+ <section class="card"><div class="row"><button class="danger" id="rst">🗑 Hapus Semua Data</button></div></section>`;
+ 
+ $("#rst").onclick=()=>confirmBox("Hapus semua data?","Ya",()=>{localStorage.removeItem(KEY);location.reload()});
+}
 </script>
 </body>
 </html>
