@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kuis Induksi Elektromagnetik v4</title>
+<title>Kuis Induksi Elektromagnetik</title>
 <style>
 :root{--bg:#f3f8ff;--card:#fff;--ink:#1b2a41;--mute:#5a6b85;--line:#d5e1f2;--pri:#2f6fed;--pri-ink:#fff;--ok:#1a9a5b;--okbg:#e4f7ec;--mid:#b87500;--midbg:#fff3d6;--bad:#d63b4b;--badbg:#fde8ea;--acc:#7a4fe0;--fs:16px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1727;--card:#182338;--ink:#e8eefb;--mute:#9db0cf;--line:#2c3c5a;--pri:#6c9bff;--pri-ink:#0b1220;--ok:#4cd08a;--okbg:#12362a;--mid:#f0b63c;--midbg:#3a2f12;--bad:#ff7b88;--badbg:#3d1a20;--acc:#a98cff}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1727;--card:#182338;--ink:#e8eefb;--mute:#9db0cf;--line:#2c3c5a;--pri:#6c9bff;--pri-ink:#0b1220;--ok:#4cd08a;--okbg:#12362a;--mid:#f0b63c;--midbg:#3a2f12;--bad:#ff7b88;--badbg:#3d1a20;--acc:#a98cff}}
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
 body{margin:0;background:radial-gradient(1000px 420px at 85% -120px,color-mix(in srgb,#7a4fe0 18%,transparent),transparent),radial-gradient(800px 380px at -10% -100px,color-mix(in srgb,#2f6fed 18%,transparent),transparent),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
@@ -48,9 +48,7 @@ th,td{padding:8px 10px;border-bottom:1.5px solid var(--line);text-align:left;ver
 th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
 .sheet{border:1.5px solid var(--line);border-radius:14px;overflow:auto;max-height:480px;background:var(--card)}
 .sheet th{position:sticky;top:0;background:color-mix(in srgb,var(--pri) 12%,var(--card));z-index:2;white-space:nowrap}
-.cell-ok{background:var(--okbg)!important;color:var(--ok);font-weight:700}.cell-mid{background:var(--midbg)!important;color:var(--mid);font-weight:700}.cell-bad{background:var(--badbg)!important;color:var(--bad);font-weight:700}
-.tl{border:2px solid;border-radius:14px;padding:12px;margin:10px 0}
-.tl.ok{border-color:var(--ok)}.tl.mid{border-color:var(--mid)}.tl.bad{border-color:var(--bad)}
+.tl{border:2px solid;border-radius:14px;padding:12px;margin:10px 0}.tl.ok{border-color:var(--ok)}.tl.mid{border-color:var(--mid)}.tl.bad{border-color:var(--bad)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .modal>div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%}
 .timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
@@ -66,8 +64,7 @@ th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut
 .test:hover{transform:translateY(-2px)}
 .test .ic{font-size:2rem}
 .test .chip{display:inline-block;margin-top:8px;font-size:.78rem;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--pri) 16%,var(--card))}
-
-/* === KARTU KELOMPOK === */
+/* KARTU KELOMPOK */
 .klg-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
 .klg-card{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--card);position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(47,111,237,.08)}
 .klg-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#2f6fed,#7a4fe0)}
@@ -138,9 +135,8 @@ const REFLEKSI={
 
 // ================= UTIL =================
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const $o=s=>$(s)||{};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY="kuisIEM_v4";
+const KEY="kuisIEM_v5";
 let mem={results:[],nilai:[],obs:[],kelompok:[],pin:"123456"};
 function dbLoad(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);return{results:(d.results||[]).filter(x=>TESTS[x.jenisTes]),nilai:d.nilai||[],obs:d.obs||[],kelompok:d.kelompok||[],pin:d.pin||"123456"}}}catch(e){}return mem}
 function dbSave(d){mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
@@ -207,15 +203,20 @@ function gridKelompokHTML(kelas,myName){
  return `<div class="klg-grid">${klg.map(g=>kartuKelompok(g,myName)).join("")}</div>`;
 }
 
-// ================= STATE =================
-let S={view:"home",mode:"tes",nama:"",kelas:"",tes:"pre",run:null,rec:null,tf:{kelas:"",tes:"",pin:false,tab:"ringkasan",bt:"post"},ref:null};
+// ================= STATE & ROUTING =================
+let S={view:"home",mode:"tes",nama:"",kelas:"",tes:"pre",run:null,rec:null,tf:{kelas:"",pin:false,tab:"ringkasan"},ref:null};
 const app=$("#app");
 function go(v){S.view=v;clearInterval(S.tick);render();window.scrollTo(0,0)}
-function render(){({home:vHome,masuk:vMasuk,siap:vSiap,selesai:vSelesai,test:vTest,result:vResult,login:vLogin,teacher:vTeacher,obs:vObs,refleksi:vRefleksi,kelompokSiswa:vKelompokSiswa})[S.view]();$("#btnRole").textContent=["teacher","login","obs"].includes(S.view)?"🎒 Siswa":"👩‍🏫 Guru"}
+function render(){
+ const views={home:vHome,masuk:vMasuk,siap:vSiap,selesai:vSelesai,test:vTest,result:vResult,login:vLogin,teacher:vTeacher,obs:vObs,refleksi:vRefleksi,kelompokSiswa:vKelompokSiswa};
+ if(views[S.view])views[S.view]();
+ const btn=$("#btnRole");
+ if(btn)btn.textContent=["teacher","login","obs"].includes(S.view)?"🎒 Siswa":"👩‍🏫 Guru";
+}
 $("#btnRole").onclick=()=>{if(["teacher","login","obs"].includes(S.view)){S.tf.pin=false;go("home")}else go(S.tf.pin?"teacher":"login")};
 
 // ================= DRAFT & TIMER =================
-const DKEY="kuisIEM_draft4";let dmem={};
+const DKEY="kuisIEM_draft5";let dmem={};
 function draftLoad(){try{const r=localStorage.getItem(DKEY);if(r)return JSON.parse(r)}catch(e){}return dmem}
 function draftSave(o){dmem=o;try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}}
 const dkey=t=>pkey({nama:S.nama,kelas:S.kelas})+"|"+t;
@@ -240,10 +241,9 @@ function vHome(){
  <section class="card"><h2>🤝 Penilaian Diri & Sejawat</h2><p class="mute">Diisi setelah kegiatan kelompok.</p><button id="nilaiBtn" style="width:100%;min-height:48px">Isi Penilaian ▶</button></section>`;
  $("#tesBtn").onclick=()=>{S.mode="tes";go("masuk")};
  $("#kelompokBtn").onclick=()=>go("kelompokSiswa");
- $o("#lihatKlg")&&($o("#lihatKlg").onclick=()=>go("kelompokSiswa"));
+ const lk=$("#lihatKlg");if(lk)lk.onclick=()=>go("kelompokSiswa");
  $("#ref1").onclick=()=>{S.mode="refleksi1";go("masuk")};
  $("#ref2").onclick=()=>{S.mode="refleksi2";go("masuk")};
- $("#nilaiBtn").onclick=()=>{S.mode="nilai";go("masuk")};
 }
 
 // ================= KELOMPOK SISWA =================
@@ -305,7 +305,7 @@ function vRefleksi(){
  $("#rfs").onclick=()=>{if(jw.some(x=>!x||x.trim().length<3)){$("#rfe").textContent="Semua wajib diisi.";return}
   const d=dbLoad();const rec={id:Date.now().toString(36),tipe:"refleksi",pertemuan:pt,nama:S.nama,kelas:S.kelas,jawaban:jw.slice(),tanggal:new Date().toISOString()};
   d.nilai=d.nilai.filter(n=>!(n.tipe==="refleksi"&&n.pertemuan===pt&&pkey(n)===pkey(rec)));
-  d.nilai.push(rec);dbSave(d);toast("Tersimpan.");go("home")};
+  d.nilai.push(rec);dbSave(d);toast("Refleksi tersimpan.");go("home")};
 }
 
 // ================= SIAP & TES =================
@@ -339,7 +339,6 @@ function finish(auto){const r=S.run,un=r.ans.filter(x=>x<0).length;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nama:S.nama,kelas:S.kelas,jenisTes:S.tes,jawaban:r.ans.slice(),skor,tanggal:new Date().toISOString(),kategori:kat(skor)};
   const d=dbLoad();
   d.results.push(rec);
-  // ==== AUTO BENTUK KELOMPOK SETELAH PRETEST ====
   if(S.tes==="pre"){
     const semuaPre=d.results.filter(x=>x.jenisTes==="pre"&&nk(x.kelas)===nk(rec.kelas));
     const uniq=new Map();semuaPre.forEach(x=>{if(!uniq.has(pkey(x)))uniq.set(pkey(x),x)});
@@ -349,7 +348,7 @@ function finish(auto){const r=S.run,un=r.ans.filter(x=>x<0).length;
     }
   }
   dbSave(d);S.rec=rec;go("result")};
- if(auto){document.querySelector(".modal")&&$(".modal").remove();go2();return}
+ if(auto){const m=$(".modal");if(m)m.remove();go2();return}
  if(un>0)confirmBox(`Masih ada ${un} soal belum dijawab. Tetap selesaikan?`,"Ya",go2);else go2()}
 
 // ================= RESULT =================
@@ -367,7 +366,7 @@ function vResultPre(){const rec=S.rec,t=TESTS[rec.jenisTes],benar=rec.jawaban.fi
  <span class="pill ${katCls(rec.kategori)}">${katIc(rec.kategori)} ${rec.kategori}</span></section>
  ${myKlg?`<section class="card" style="border-color:var(--pri);border-width:2px"><h2>🎉 Kelompokmu sudah terbentuk!</h2><p>Kamu tergabung dalam <b>${esc(myKlg.nama)}</b>. Berikut anggotanya:</p>${kartuKelompok(myKlg,rec.nama)}<button class="pri" id="liatSemua" style="width:100%;margin-top:12px">Lihat Semua Kelompok ▶</button></section>`:`<section class="card"><div class="empty-klg">Menunggu teman sekelas menyelesaikan Pretest untuk membentuk kelompok.</div></section>`}
  <div class="row"><button class="pri" id="sls">Selesai ▶</button></div>`;
- $o("#liatSemua")&&($o("#liatSemua").onclick=()=>go("kelompokSiswa"));
+ const lk=$("#liatSemua");if(lk)lk.onclick=()=>go("kelompokSiswa");
  $("#sls").onclick=()=>go("home")}
 
 // ================= MODAL & TOAST =================
@@ -403,10 +402,10 @@ function vTeacher(){
  <div class="tabs">${TABS.map(([k,l])=>`<button class="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
  ${PG[tab]()}`;
  $$("[data-tab]").forEach(b=>b.onclick=()=>{S.tf.tab=b.dataset.tab;vTeacher()});
- $o("#fk")&&($o("#fk").onchange=e=>{S.tf.kelas=e.target.value;vTeacher()});
- $o("#genKlg")&&($o("#genKlg").onclick=()=>{const k=S.tf.kelas||kelasList[0];if(!k)return toast("Pilih kelas dulu.");const klg=bentukKelompokHeterogen(k);simpanKelompok(k,klg);toast("Kelompok "+k+" dibuat ulang.");vTeacher()});
- $o("#goObs")&&($o("#goObs").onclick=()=>{S.ob=null;go("obs")});
- $o("#rst")&&($o("#rst").onclick=()=>confirmBox("Hapus SEMUA data?","Ya, hapus",()=>{const d=dbLoad();d.results=[];d.nilai=[];d.obs=[];d.kelompok=[];dbSave(d);vTeacher()},true));
+ const fk=$("#fk");if(fk)fk.onchange=e=>{S.tf.kelas=e.target.value;vTeacher()};
+ const gk=$("#genKlg");if(gk)gk.onclick=()=>{const k=S.tf.kelas||kelasList[0];if(!k)return toast("Pilih kelas dulu.");const klg=bentukKelompokHeterogen(k);simpanKelompok(k,klg);toast("Kelompok "+k+" dibuat ulang.");vTeacher()};
+ const gob=$("#goObs");if(gob)gob.onclick=()=>{S.ob=null;go("obs")};
+ const rst=$("#rst");if(rst)rst.onclick=()=>confirmBox("Hapus SEMUA data?","Ya, hapus",()=>{const d=dbLoad();d.results=[];d.nilai=[];d.obs=[];d.kelompok=[];dbSave(d);vTeacher()},true);
 }
 
 // ================= OBS =================
@@ -431,7 +430,7 @@ function vObs(){if(!S.tf.pin){go("login");return}
  $("#ob_back").onclick=()=>go("teacher");
  $("#ob_k").onchange=e=>keep(()=>{if(e.target.value!==o.kelas){o.kelas=e.target.value;o.kelompokId="";o.ang=[];o.ov={}}});
  $$("[data-pt]").forEach(b=>b.onclick=()=>{o.pt=+b.dataset.pt;vObs()});
- $o("#ob_klg")&&($o("#ob_klg").onchange=e=>keep(()=>{const i=e.target.value;o.kelompokId=i;if(i===""){o.ang=[];o.kel=""}else{const klg=klgList[+i];o.kel=klg.nama;o.ang=klg.anggota.map(a=>({nama:a.nama,kelas:a.kelas}))}}));
+ const ok=$("#ob_klg");if(ok)ok.onchange=e=>keep(()=>{const i=e.target.value;o.kelompokId=i;if(i===""){o.ang=[];o.kel=""}else{const klg=klgList[+i];o.kel=klg.nama;o.ang=klg.anggota.map(a=>({nama:a.nama,kelas:a.kelas}))}});
  $("#ob_c").oninput=e=>o.cat=e.target.value;
  $$("[data-oa]").forEach(b=>b.onclick=()=>{o.skor[+b.dataset.oa]=+b.dataset.v;$$(`[data-oa="${b.dataset.oa}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
  $$("[data-ov]").forEach(b=>b.onclick=()=>{const a=o.ang[+b.dataset.ov],k=pkey(a);o.ov[k]=o.ov[k]||Array(OBS_A.length).fill(0);o.ov[k][+b.dataset.oi]=+b.dataset.v;$$(`[data-ov="${b.dataset.ov}"][data-oi="${b.dataset.oi}"]`).forEach(x=>x.setAttribute("aria-checked",String(x===b)))});
@@ -442,7 +441,7 @@ function vObs(){if(!S.tf.pin){go("login");return}
   d.obs=d.obs.filter(y=>y.id!==rec.id);d.obs.push(rec);dbSave(d);
   S.ob=newObs(o.kelas,o.pt);vObs();toast("Observasi tersimpan.")};
 }
-// START
+// ================= START =================
 go("home");
 </script>
 </body>
